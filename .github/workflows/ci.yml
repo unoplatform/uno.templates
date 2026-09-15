@@ -75,7 +75,10 @@ jobs:
   verify_stable_pins:
     name: Verify Stable Pins
     runs-on: ubuntu-latest
+<<<<<<< HEAD
     timeout-minutes: 10
+=======
+>>>>>>> a3d8872 (ci: Reject prerelease pins on the stable release lines)
 
     steps:
     - name: Checkout
@@ -93,7 +96,10 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+<<<<<<< HEAD
     timeout-minutes: 15
+=======
+>>>>>>> a3d8872 (ci: Reject prerelease pins on the stable release lines)
     # Fail fast: verify_stable_pins is the root of the graph, so a bad pin skips the build, the
     # sign/publish chain and the whole Linux/Windows/macOS template matrix instead of spending
     # runners on a manifest that must not ship. It costs seconds, and is a no-op off the stable
