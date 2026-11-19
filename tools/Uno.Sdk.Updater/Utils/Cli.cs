@@ -1,8 +1,11 @@
 ﻿namespace Uno.Sdk.Updater.Utils
 {
-    /// Minimal helper to retrieve a CLI argument value (e.g. --exclude-file).
+    /// Minimal helper to retrieve a CLI argument value (e.g. --exclude-file) or flag (e.g. --verify).
     internal static class Cli
     {
+        public static bool HasFlag(string name)
+            => Environment.GetCommandLineArgs().Contains(name, StringComparer.OrdinalIgnoreCase);
+
         public static string? GetArgValue(string name)
         {
             var av = Environment.GetCommandLineArgs();

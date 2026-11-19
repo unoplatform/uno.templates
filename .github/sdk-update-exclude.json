@@ -9,6 +9,7 @@
     // The updater tests check that both pins are from one SkiaSharp release (Manifest_HarfBuzzSharp_IsFromTheSkiaSharpRelease).
     // Example: SkiaSharp 4.156.1 and its HarfBuzzSharp 14.4.0.101 reached Uno core in unoplatform/uno#26542
     // (7.1.0-dev.286), so they moved together with core here in unoplatform/uno.templates#2439.
+    // After a hand bump in packages.json, rebuild the files derived from it (CI checks them): see README.md, Uno.Sdk.
     "SkiaSharp",
     "HarfBuzzSharp",
     "SvgSkia",

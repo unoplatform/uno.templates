@@ -18,6 +18,9 @@ jobs:
   manifest-update:
     runs-on: windows-latest
     strategy:
+      # One branch failing (a package not published yet, a manifest the files can't be built from)
+      # must not cancel the update of the others.
+      fail-fast: false
       matrix:
         branch:
           - main

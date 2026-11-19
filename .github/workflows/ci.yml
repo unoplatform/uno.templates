@@ -116,6 +116,25 @@ jobs:
       shell: pwsh
       run: ./build/Test-WizardOptions.ps1
 
+    # src/Uno.Sdk/ReadMe.md, src/Uno.Sdk/Uno.Sdk.Updater.props and src/Uno.Sdk.Updater.targets are written by the
+    # Uno.Sdk updater from src/Uno.Sdk/packages.json. --verify rebuilds them offline with the updater's code and fails on
+    # any difference. On a pull request that fails the required check, so a hand edit or a partial update can't merge; on
+    # a push it doesn't stop publishing (see above). Fix: dotnet run --project tools/Uno.Sdk.Updater -- --regenerate
+    # Skipped on a release branch whose updater predates --verify (workflow_dispatch checks out that branch's code).
+    - name: Setup .NET
+      if: hashFiles('tools/Uno.Sdk.Updater/Services/SdkFiles.cs') != ''
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.407'
+
+    - name: Check the Uno.Sdk files match packages.json
+      if: hashFiles('tools/Uno.Sdk.Updater/Services/SdkFiles.cs') != ''
+      shell: pwsh
+      env:
+        # The updater's build requires it; the check itself doesn't use the version.
+        NBGV_SemVer2: 0.0.0-verify
+      run: dotnet run -c Release --project tools/Uno.Sdk.Updater -- --verify
+
     # The build/*.Tests.ps1 unit tests of these scripts. They run offline, and Pester comes with the runner image.
     - name: Test the build scripts
       shell: pwsh
