@@ -81,6 +81,9 @@ internal static class SdkFiles
         {
             { "UnoWasmBootstrapVersionNet10", GetManifestGroupVersionOverride(manifest, "WasmBootstrap", "net10.0") },
             { "UnoWasmBootstrapVersionNet11", GetManifestGroupVersionOverride(manifest, "WasmBootstrap", "net11.0") },
+            // The Aspire AppHost isn't an Uno.Sdk project: its Uno.Extensions package gets this version from the template.
+            { "UnoExtensionsVersion", manifest.FirstOrDefault(x => x.Group == "Extensions")?.Version
+                ?? throw new InvalidOperationException($"packages.json has no Extensions group ({UpdaterTargetsFileName} needs it).") },
         };
 
         return CreateMSBuildFile(props);
@@ -230,7 +233,7 @@ internal static class SdkFiles
                 "SdkVersion must be the Core version"),
             (Path.Join(templatesSourceDirectory, UpdaterTargetsFileName),
                 BuildUpdaterTargets(manifest),
-                "WasmBootstrap versions"),
+                "WasmBootstrap and Extensions versions"),
         ];
     }
 
