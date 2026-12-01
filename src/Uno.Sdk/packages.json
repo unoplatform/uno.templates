@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.1.0-dev.634",
+    "version": "7.1.0-dev.671",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -86,7 +86,7 @@
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.111",
+    "version": "2.2.0-dev.132",
     "packages": [
       "Uno.UI.HotDesign"
     ]
@@ -310,7 +310,7 @@
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.13",
+    "version": "8.1.0-dev.38",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -341,7 +341,7 @@
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.22",
+    "version": "11.1.0-dev.25",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -354,7 +354,7 @@
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.10",
+    "version": "9.1.0-dev.13",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
@@ -407,7 +407,7 @@
   },
   {
     "group": "UnoMaui",
-    "version": "0.1.0-dev.6",
+    "version": "0.1.0-dev.10",
     "packages": [
       "Uno.Maui.Embedding",
       "Uno.Maui.Handlers"
@@ -415,7 +415,7 @@
   },
   {
     "group": "UnoRetarget",
-    "version": "0.1.0-dev.6",
+    "version": "0.1.0-dev.10",
     "packages": [
       "Uno.WinUI.Retarget"
     ]
@@ -429,9 +429,10 @@
   },
   {
     "group": "hottesting",
-    "version": "0.1.0-dev.210",
+    "version": "0.1.0-dev.217",
     "packages": [
-      "Uno.HotTesting"
+      "Uno.HotTesting",
+      "Uno.HotTesting.Extensions"
     ]
   }
 ]
