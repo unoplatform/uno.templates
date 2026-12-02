@@ -18,7 +18,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | SkiaSharpVersion | 4.156.0 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
-| WinAppSdkBuildToolsVersion | 10.0.28000.2957 |
+| WinAppSdkBuildToolsVersion | 10.0.28000.3231 |
 | WinAppSdkBuildToolsWinAppVersion | 0.8.0 |
 | MicrosoftLoggingVersion** | 10.0.15 |
 | MicrosoftIdentityClientVersion | 4.92.0 |
@@ -169,7 +169,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "WinAppSdkBuildTools",
-    "version": "10.0.28000.2957",
+    "version": "10.0.28000.3231",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools"
     ]
@@ -420,7 +420,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4314.35",
+    "version": "1.0.4370.26",
     "packages": [
       "Microsoft.Web.WebView2"
     ]
@@ -454,7 +454,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "UnoMaui",
-    "version": "0.1.0-dev.4",
+    "version": "0.1.0-dev.10",
     "packages": [
       "Uno.Maui.Embedding",
       "Uno.Maui.Handlers"
@@ -462,7 +462,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "UnoRetarget",
-    "version": "0.1.0-dev.4",
+    "version": "0.1.0-dev.10",
     "packages": [
       "Uno.WinUI.Retarget"
     ]
