@@ -4,10 +4,10 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.1.0-dev.671 |
-| UnoExtensionsVersion | 8.1.0-dev.38 |
-| UnoToolkitVersion | 11.1.0-dev.25 |
-| UnoThemesVersion | 9.1.0-dev.13 |
+| UnoVersion* | 7.1.0-dev.677 |
+| UnoExtensionsVersion | 8.1.0-dev.42 |
+| UnoToolkitVersion | 11.1.0-dev.31 |
+| UnoThemesVersion | 9.1.0-dev.67 |
 | UnoCSharpMarkupVersion | 7.1.0-dev.5 |
 | UnoReactorVersion | 0.2.0-dev.8 |
 | UnoHotTestingVersion | 0.1.0-dev.217 |
@@ -19,10 +19,10 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | SkiaSharpVersion | 4.156.1 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
-| WinAppSdkBuildToolsVersion | 10.0.28000.2957 |
+| WinAppSdkBuildToolsVersion | 10.0.28000.3231 |
 | WinAppSdkBuildToolsWinAppVersion | 0.8.0 |
 | MicrosoftLoggingVersion** | 10.0.15 |
-| MicrosoftIdentityClientVersion | 4.92.0 |
+| MicrosoftIdentityClientVersion | 4.93.0 |
 | CommunityToolkitMvvmVersion | 8.4.2 |
 | PrismVersion | 9.0.537 |
 | AndroidMaterialVersion | 1.14.0.6 |
@@ -49,7 +49,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.1.0-dev.671",
+    "version": "7.1.0-dev.677",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -134,7 +134,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.132",
+    "version": "2.2.0-dev.135",
     "packages": [
       "Uno.UI.HotDesign"
     ]
@@ -170,7 +170,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "WinAppSdkBuildTools",
-    "version": "10.0.28000.2957",
+    "version": "10.0.28000.3231",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools"
     ]
@@ -195,7 +195,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "MsalClient",
-    "version": "4.92.0",
+    "version": "4.93.0",
     "packages": [
       "Microsoft.Identity.Client",
       "Microsoft.Identity.Client.Extensions.Msal"
@@ -358,7 +358,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.38",
+    "version": "8.1.0-dev.42",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -389,7 +389,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.25",
+    "version": "11.1.0-dev.31",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -402,7 +402,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.13",
+    "version": "9.1.0-dev.67",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
