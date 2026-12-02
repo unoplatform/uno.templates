@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.1.0-dev.677",
+    "version": "7.1.0-dev.680",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -380,7 +380,7 @@
   },
   {
     "group": "AppMcp",
-    "version": "2.1.0-dev.2",
+    "version": "2.1.0-dev.7",
     "packages": [
       "Uno.UI.App.Mcp"
     ]
