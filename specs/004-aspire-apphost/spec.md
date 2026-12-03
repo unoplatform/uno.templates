@@ -16,7 +16,7 @@ Add an **Aspire** option to the `unoapp` template. Selecting it adds an Aspire A
 | `useAspire` | computed | `aspire && useDependencyInjection`, with the `desktop` or `wasm` platform |
 | `useAspireServer` | computed | `useAspire && server` |
 
-The option needs dependency injection: `UseServiceDefaults()` is a host builder extension. `--aspire` turns dependency injection on unless `--dependencyInjection false` is given, in which case it is ignored. It also needs the `desktop` or `wasm` platform, the heads the AppHost starts; without one, it is ignored. It is not part of the `blank` or `recommended` presets.
+The option needs dependency injection: `UseServiceDefaults()` is a host builder extension. It also needs the `desktop` or `wasm` platform, the heads the AppHost starts; without one, it is ignored. With one, `--aspire` turns dependency injection on unless `--dependencyInjection false` is given, in which case it is ignored. It is not part of the `blank` or `recommended` presets.
 
 The option does not need the Server: without one, the AppHost starts the app alone and the dashboard still shows its logs, traces and metrics.
 
