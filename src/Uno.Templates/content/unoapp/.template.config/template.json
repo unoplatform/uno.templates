@@ -1065,7 +1065,7 @@
         "datatype": "bool",
         "cases": [
           {
-            "condition": "(aspire)",
+            "condition": "(aspire && (platforms == desktop || platforms == wasm))",
             "value": "true"
           },
           {
