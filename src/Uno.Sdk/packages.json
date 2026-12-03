@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.1.0-dev.680",
+    "version": "7.1.0-dev.701",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -86,7 +86,7 @@
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.135",
+    "version": "2.2.0-dev.141",
     "packages": [
       "Uno.UI.HotDesign"
     ]
@@ -321,6 +321,7 @@
       "Uno.Extensions.Http.WinUI",
       "Uno.Extensions.Http.Refit",
       "Uno.Extensions.Http.Kiota",
+      "Uno.Extensions.Aspire",
       "Uno.Extensions.Localization.WinUI",
       "Uno.Extensions.Logging.WinUI",
       "Uno.Extensions.Maui.WinUI",
