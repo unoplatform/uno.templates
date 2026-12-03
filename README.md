@@ -52,6 +52,7 @@ Run `dotnet new unoapp --help` for the full list. These are the ones you will re
 | `--logging` | `-log` | `none`, `default`, `serilog` | depends on preset |
 | `--tests` | `-tests` | `none`, `unit`, `ui` | depends on preset |
 | `--server` | `-server` | `true`, `false` | `false` |
+| `--aspire` | `-aspire` | `true`, `false` | `false` |
 | `--toolkit` | `-toolkit` | `true`, `false` | depends on preset |
 | `--dsp` | `-dsp` | `true`, `false` | depends on preset |
 | `--hot-testing` | `-hot-testing` | `true`, `false` | depends on preset |
