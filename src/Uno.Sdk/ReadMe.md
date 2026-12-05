@@ -4,13 +4,13 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.1.0-dev.701 |
-| UnoExtensionsVersion | 8.1.0-dev.42 |
+| UnoVersion* | 7.2.0-dev.4 |
+| UnoExtensionsVersion | 8.1.0-dev.67 |
 | UnoToolkitVersion | 11.1.0-dev.31 |
 | UnoThemesVersion | 9.1.0-dev.67 |
 | UnoCSharpMarkupVersion | 7.1.0-dev.5 |
 | UnoReactorVersion | 0.2.0-dev.8 |
-| UnoHotTestingVersion | 0.1.0-dev.217 |
+| UnoHotTestingVersion | 0.1.0-dev.218 |
 | UnoWasmBootstrapVersion** | 10.1.1 |
 | UnoLoggingVersion | 1.7.0 |
 | UnoCoreLoggingSingletonVersion | 5.0.0 |
@@ -49,7 +49,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.1.0-dev.701",
+    "version": "7.2.0-dev.4",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -63,6 +63,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.WinUI.Runtime.Linux.FrameBuffer",
       "Uno.WinUI.Runtime.MacOS",
       "Uno.WinUI.Runtime.Win32",
+      "Uno.WinUI.Runtime.Wayland",
       "Uno.WinUI.Runtime.X11",
       "Uno.WinUI.Runtime.Android",
       "Uno.WinUI.Runtime.AppleUIKit",
@@ -120,21 +121,21 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.3",
+    "version": "6.5.0-dev.8",
     "packages": [
       "Uno.Sdk.Extras"
     ]
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.17",
+    "version": "2.1.0-dev.28",
     "packages": [
       "Uno.Settings.DevServer"
     ]
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.141",
+    "version": "2.2.0-dev.179",
     "packages": [
       "Uno.UI.HotDesign"
     ]
@@ -358,7 +359,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.42",
+    "version": "8.1.0-dev.67",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -478,7 +479,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hottesting",
-    "version": "0.1.0-dev.217",
+    "version": "0.1.0-dev.218",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
