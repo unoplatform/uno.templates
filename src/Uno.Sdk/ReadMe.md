@@ -4,7 +4,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 6.7.443 |
+| UnoVersion* | 6.7.462 |
 | UnoExtensionsVersion | 7.4.1 |
 | UnoToolkitVersion | 10.0.2 |
 | UnoThemesVersion | 8.0.1 |
@@ -48,7 +48,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "6.7.443",
+    "version": "6.7.462",
     "packages": [
       "Uno.WinUI",
       "Uno.UI.Adapter.Microsoft.Extensions.Logging",
