@@ -4,19 +4,19 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.1.0-dev.701 |
-| UnoExtensionsVersion | 8.1.0-dev.42 |
+| UnoVersion* | 7.2.0-dev.36 |
+| UnoExtensionsVersion | 8.1.0-dev.110 |
 | UnoToolkitVersion | 11.1.0-dev.31 |
 | UnoThemesVersion | 9.1.0-dev.67 |
 | UnoCSharpMarkupVersion | 7.1.0-dev.5 |
 | UnoReactorVersion | 0.2.0-dev.8 |
-| UnoHotTestingVersion | 0.1.0-dev.217 |
+| UnoHotTestingVersion | 0.1.0-dev.221 |
 | UnoWasmBootstrapVersion** | 10.1.1 |
 | UnoLoggingVersion | 1.7.0 |
 | UnoCoreLoggingSingletonVersion | 5.0.0 |
 | UnoDspTasksVersion | 1.4.0 |
 | UnoResizetizerVersion | 2.1.0-dev.5 |
-| SkiaSharpVersion | 4.156.1 |
+| SkiaSharpVersion | 4.158.1 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
 | WinAppSdkBuildToolsVersion | 10.0.28000.3231 |
@@ -49,7 +49,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.1.0-dev.701",
+    "version": "7.2.0-dev.36",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -63,6 +63,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.WinUI.Runtime.Linux.FrameBuffer",
       "Uno.WinUI.Runtime.MacOS",
       "Uno.WinUI.Runtime.Win32",
+      "Uno.WinUI.Runtime.Wayland",
       "Uno.WinUI.Runtime.X11",
       "Uno.WinUI.Runtime.Android",
       "Uno.WinUI.Runtime.AppleUIKit",
@@ -120,28 +121,28 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.3",
+    "version": "6.5.0-dev.8",
     "packages": [
       "Uno.Sdk.Extras"
     ]
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.17",
+    "version": "2.1.0-dev.31",
     "packages": [
       "Uno.Settings.DevServer"
     ]
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.141",
+    "version": "2.2.0-dev.179",
     "packages": [
       "Uno.UI.HotDesign"
     ]
   },
   {
     "group": "SkiaSharp",
-    "version": "4.156.1",
+    "version": "4.158.1",
     "packages": [
       "SkiaSharp.Skottie",
       "SkiaSharp.Views.WinUI",
@@ -345,7 +346,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     ],
     "versionOverride": {
       "net10.0": "10.0.130",
-      "net11.0": "11.0.10"
+      "net11.0": "11.0.20"
     }
   },
   {
@@ -358,7 +359,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.42",
+    "version": "8.1.0-dev.110",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -443,7 +444,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "HarfBuzzSharp",
-    "version": "14.4.0.101",
+    "version": "15.0.0.1",
     "packages": [
       "HarfBuzzSharp.NativeAssets.Android",
       "HarfBuzzSharp.NativeAssets.iOS",
@@ -478,7 +479,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hottesting",
-    "version": "0.1.0-dev.217",
+    "version": "0.1.0-dev.221",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
