@@ -224,10 +224,15 @@ internal class NuGetApiClient(HttpMessageHandler? publicNuGetHandler = null) : I
             return true;
         }
 
-        if (!NuGetVersion.TryParse(unoWinUIDependency.Attribute("version")?.Value, out var unoWinUIVersion))
+        var unoWinUIVersionRange = unoWinUIDependency.Attribute("version")?.Value;
+        if (!NuGetVersion.TryParse(unoWinUIVersionRange, out var unoWinUIVersion))
         {
-            // This shouldn't happen
-            return false;
+            // A range such as "[7.0.0]" or "[7.0.0, 8.0.0)": compatible only when it contains the targeted Uno.WinUI.
+            // Its lower bound alone is not enough, "[7.0.0]" rules out Uno 7.1.
+            return UnoVersion is { } unoVersion &&
+                unoWinUIVersionRange is not null &&
+                global::NuGet.Versioning.VersionRange.TryParse(unoWinUIVersionRange, out var range) &&
+                range.Satisfies(global::NuGet.Versioning.NuGetVersion.Parse(unoVersion.OriginalVersion));
         }
 
         if (!_validation.HasBeenChecked(UnoWinUIPackageId, unoWinUIVersion))
