@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.1.0-dev.701",
+    "version": "7.2.0-dev.36",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -15,6 +15,7 @@
       "Uno.WinUI.Runtime.Linux.FrameBuffer",
       "Uno.WinUI.Runtime.MacOS",
       "Uno.WinUI.Runtime.Win32",
+      "Uno.WinUI.Runtime.Wayland",
       "Uno.WinUI.Runtime.X11",
       "Uno.WinUI.Runtime.Android",
       "Uno.WinUI.Runtime.AppleUIKit",
@@ -72,21 +73,21 @@
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.3",
+    "version": "6.5.0-dev.8",
     "packages": [
       "Uno.Sdk.Extras"
     ]
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.17",
+    "version": "2.1.0-dev.31",
     "packages": [
       "Uno.Settings.DevServer"
     ]
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.141",
+    "version": "2.2.0-dev.179",
     "packages": [
       "Uno.UI.HotDesign"
     ]
@@ -297,7 +298,7 @@
     ],
     "versionOverride": {
       "net10.0": "10.0.130",
-      "net11.0": "11.0.10"
+      "net11.0": "11.0.20"
     }
   },
   {
@@ -310,7 +311,7 @@
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.42",
+    "version": "8.1.0-dev.110",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -430,7 +431,7 @@
   },
   {
     "group": "hottesting",
-    "version": "0.1.0-dev.217",
+    "version": "0.1.0-dev.221",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
