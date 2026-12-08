@@ -833,15 +833,13 @@
       "datatype": "bool",
       "defaultValue": "false"
     },
-    // WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-    // https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-    // "wasmMultiThreading": {
-    //   "displayName": "WASM Multi-Threading",
-    //   "description": "Configures application to use multi-threading in WebAssembly",
-    //   "type": "parameter",
-    //   "datatype": "bool",
-    //   "defaultValue": "false"
-    // },
+    "wasmMultiThreading": {
+      "displayName": "WASM Multi-Threading",
+      "description": "Configures application to use multi-threading in WebAssembly",
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false"
+    },
     "mediaElement": {
       "displayName": "Media Player Element",
       "description": "Configures application to bundle native assets required for the MediaPlayerElement",
@@ -1192,13 +1190,11 @@
       "datatype": "bool",
       "value": "(navigationEvaluator != 'blank' && (useMvux || useMvvm))"
     },
-    // WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-    // https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-    // "useWasmMultiThreading": {
-    //   "type": "computed",
-    //   "datatype": "bool",
-    //   "value": "(wasmMultiThreading)"
-    // },
+    "useWasmMultiThreading": {
+      "type": "computed",
+      "datatype": "bool",
+      "value": "(wasmMultiThreading)"
+    },
     "useDesktop": {
       "type": "computed",
       "datatype": "bool",

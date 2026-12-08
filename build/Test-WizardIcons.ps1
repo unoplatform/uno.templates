@@ -22,9 +22,8 @@ function Get-Variants([string]$Name) {
 }
 
 # Icons kept for an option that TemplateWizard.json doesn't name yet, or only names in a comment:
-# - Features.WasmMultiThreading.svg, until https://github.com/unoplatform/uno-private/issues/1339 is done.
 # - Platforms.tvOS.svg, until https://github.com/unoplatform/uno.templates/pull/2316 adds the tvOS platform.
-$kept = @("Features.WasmMultiThreading.svg", "Platforms.tvOS.svg")
+$kept = @("Platforms.tvOS.svg")
 
 # Whole-line // comments are commented-out entries: they don't name an icon.
 $metadata = Get-Content (Join-Path $TemplateConfig "TemplateWizard.json") | Where-Object { $_ -notmatch '^\s*//' }
