@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.2.0-dev.36",
+    "version": "7.2.0-dev.43",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
