@@ -182,12 +182,14 @@ internal class NuGetApiClient(HttpMessageHandler? publicNuGetHandler = null) : I
         // Select dependency groups
         var dependencyGroups = xDocument.XPathSelectElements("//ns:dependencies/ns:group", namespaceManager);
 
+        // Every target framework has its own dependencies: the package is valid only if all of them are.
         foreach (var group in dependencyGroups)
         {
-            if (_validation.HasBeenChecked(packageId, version))
-                continue;
-
-            _validation.AddResult(packageId, version, await IsCompatibleWithUnoWinUI(group));
+            if (!await IsCompatibleWithUnoWinUI(group))
+            {
+                _validation.AddResult(packageId, version, false);
+                return false;
+            }
         }
 
         _validation.AddResult(packageId, version, true);

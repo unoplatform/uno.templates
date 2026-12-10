@@ -50,6 +50,18 @@ public class NuGetApiClientTests
         Assert.IsTrue(await client.ValidatePackage("Uno.Tests.UnboundedParent", "1.0.0"));
     }
 
+    [TestMethod]
+    public async Task ValidatePackage_LaterTargetFrameworkTooNew_RejectsPackage()
+    {
+        using var client = CreateClient(
+            ("Uno.Tests.MultiTargetParent", $"""
+                <group targetFramework="net10.0">{SupportedUnoWinUI}</group>
+                <group targetFramework="net11.0">{TooNewUnoWinUI}</group>
+                """));
+
+        Assert.IsFalse(await client.ValidatePackage("Uno.Tests.MultiTargetParent", "1.0.0"));
+    }
+
     private static NuGetApiClient CreateClient(params (string PackageId, string Dependencies)[] packages) =>
         new(new NuspecHandler(packages)) { UnoVersion = "7.0.0" };
 
@@ -67,7 +79,7 @@ public class NuGetApiClientTests
                             <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
                               <metadata>
                                 <dependencies>
-                                  <group targetFramework="net10.0">{dependencies}</group>
+                                  {(dependencies.Contains("<group") ? dependencies : $"<group targetFramework=\"net10.0\">{dependencies}</group>")}
                                 </dependencies>
                               </metadata>
                             </package>
