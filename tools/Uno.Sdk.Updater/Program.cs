@@ -1,7 +1,6 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Uno.Sdk.Models;
 using Uno.Sdk.Services;
@@ -9,7 +8,59 @@ using Uno.Sdk.Updater;
 using Uno.Sdk.Updater.Config;
 using Uno.Sdk.Updater.Utils;
 
-const string UnoSdkPackageId = "Uno.Sdk.Private";
+const string UnoSdkPackageId = SdkFiles.SdkPackageId;
+
+// The ReadMe template of the public Uno.Sdk: the updater and the offline modes both build the ReadMe from it.
+var readMeTemplatePath = Path.Join(LocalFileSystem.UnoSdkUpdaterDirectory, SdkFiles.ReadMeFileName);
+
+// Offline modes, no download: check (CI) or rewrite the files the updater derives from packages.json
+// (ReadMe.md, Uno.Sdk.Updater.props, Uno.Sdk.Updater.targets). The package tags, which come from the
+// Uno.Sdk.Private nuspec, are taken from the committed Uno.Sdk.Updater.props.
+var verify = Cli.HasFlag("--verify");
+if (verify || Cli.HasFlag("--regenerate"))
+{
+    var gitHubActions = WorkflowCommand.IsGitHubActions;
+    const string RegenerateHint = "dotnet run --project tools/Uno.Sdk.Updater -- --regenerate";
+    var repoRoot = Path.GetFullPath(Path.Join(LocalFileSystem.TemplatesSourceDirectory, ".."));
+
+    try
+    {
+        var committedTags = SdkFiles.ReadCommittedPackageTags(LocalFileSystem.UnoSdkDirectory);
+
+        if (!verify)
+        {
+            var written = SdkFiles.Regenerate(LocalFileSystem.UnoSdkDirectory, LocalFileSystem.TemplatesSourceDirectory, readMeTemplatePath, committedTags);
+            Console.WriteLine(written.Count == 0
+                ? "The Uno.Sdk files already match packages.json."
+                : $"Rewrote: {string.Join(", ", written.Select(path => Path.GetRelativePath(repoRoot, path).Replace('\\', '/')))}");
+            return;
+        }
+
+        var drift = SdkFiles.FindDrift(LocalFileSystem.UnoSdkDirectory, LocalFileSystem.TemplatesSourceDirectory, readMeTemplatePath, committedTags);
+        if (drift.Count == 0)
+        {
+            Console.WriteLine("The Uno.Sdk files match packages.json.");
+            return;
+        }
+
+        foreach (var line in drift.SelectMany(d => d.Describe(repoRoot, gitHubActions)))
+        {
+            Console.Error.WriteLine(line);
+        }
+
+        Console.Error.WriteLine("These files are written by the Uno.Sdk updater: don't edit them by hand. To rebuild them from packages.json, run:");
+        Console.Error.WriteLine($"  {RegenerateHint}");
+    }
+    catch (Exception ex)
+    {
+        // A packages.json the files can't be built from (no Core or WasmBootstrap group, a missing
+        // net10.0/net11.0 override, invalid JSON) or a broken ReadMe template.
+        var message = $"Unable to {(verify ? "check" : "rebuild")} the Uno.Sdk files from packages.json: {ex.Message}";
+        Console.Error.WriteLine(gitHubActions ? WorkflowCommand.Error(message) : message);
+    }
+
+    Environment.Exit(1);
+}
 
 Console.WriteLine("Starting the Uno.Sdk Updater");
 Console.WriteLine($"Base Version: {UpdaterBuildContext.TemplateVersion}");
@@ -19,13 +70,6 @@ WriteBreak();
 
 // Minimal CLI parsing for --exclude-file
 ExcludeConfig.ExcludeFilePath = Cli.GetArgValue("--exclude-file");
-
-var jsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web)
-{
-    // We want to keep the output Human Readable
-    WriteIndented = true,
-    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
-};
 
 using var client = new NuGetApiClient();
 
@@ -50,104 +94,63 @@ Console.WriteLine($"Downloading {UnoSdkPackageId}");
 using var sdkPackage = await client.DownloadPackageAsync(UnoSdkPackageId, unoVersion);
 using var sdkZip = new ZipArchive(sdkPackage);
 
-string? readMePath = null;
-string? packagesJsonPath = null;
-string? relativePackagesJsonPath = null;
-string? tags = null;
-bool wroteChanges = false;
+WriteBreak();
 
-foreach (var entry in sdkZip.Entries)
+// The package tags, for Uno.Sdk.Updater.props.
+var nuspecEntry = sdkZip.Entries.FirstOrDefault(e => !e.FullName.Contains('/') && e.FullName.EndsWith(".nuspec", StringComparison.OrdinalIgnoreCase))
+    ?? throw new InvalidOperationException($"{UnoSdkPackageId} {unoVersion} has no .nuspec.");
+Console.WriteLine($"Extracting NuSpec Metadata from {nuspecEntry.FullName}");
+string packageTags;
+using (var nuspecStream = nuspecEntry.Open())
 {
-    var extension = Path.GetExtension(entry.FullName);
-    string[] allowedExtensions = [".md", ".json", ".nuspec"];
-    if (!allowedExtensions.Any(x => x.Equals(extension, StringComparison.InvariantCultureIgnoreCase)) ||
-        (extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase) && !Path.GetFileName(entry.FullName).Equals("packages.json", StringComparison.InvariantCultureIgnoreCase)))
-    {
-        continue;
-    }
-
-    WriteBreak();
-
-    Console.WriteLine($"Evaluating {entry.FullName}");
-    var outputPath = Path.Combine(LocalFileSystem.UnoSdkDirectory, entry.FullName);
-    if (Path.GetFileName(outputPath).Equals("readme.md", StringComparison.InvariantCultureIgnoreCase))
-    {
-        readMePath = outputPath;
-    }
-
-    var directory = Path.GetDirectoryName(outputPath);
-    if (string.IsNullOrEmpty(directory))
-    {
-        continue;
-    }
-
-    Directory.CreateDirectory(directory);
-    if (entry.Name == "packages.json")
-    {
-        outputPath = Path.Combine(LocalFileSystem.UnoSdkDirectory, entry.Name);
-        relativePackagesJsonPath = entry.FullName;
-        packagesJsonPath = outputPath;
-        using var packageStream = entry.Open();
-        var inputManifest = await JsonSerializer.DeserializeAsync<IEnumerable<ManifestGroup>>(packageStream)
-            ?? throw new InvalidOperationException("Unable to parse the packages.json from the Sdk.");
-
-        inputManifest = unoVersion.IsPreview
-        ? MergeLocalOverridesOnly(inputManifest, outputPath)  // keep only local VersionOverride entries
-        : MergeLocalManifest(inputManifest, outputPath);      // full merge as before
-
-        var manifest = new List<ManifestGroup>();
-        foreach (var group in inputManifest)
-        {
-            var updated = await UpdateGroup(group, unoVersion, client);
-            manifest.Add(updated);
-        }
-
-        CreateUpdaterTargets(manifest, ref wroteChanges);
-        var json = JsonSerializer.Serialize(manifest, jsonOptions);
-
-        WriteIfDifferent(outputPath, json, ref wroteChanges);
-    }
-    else if (extension == ".nuspec")
-    {
-        Console.WriteLine("Extracting NuSpec Metadata");
-        var nuspec = NuGet.Packaging.Manifest.ReadFrom(entry.Open(), false);
-        tags = nuspec.Metadata.Tags;
-    }
-    else
-    {
-        Console.WriteLine($"Copying file: {outputPath}");
-        entry.ExtractToFile(outputPath, true);
-    }
+    packageTags = NuGet.Packaging.Manifest.ReadFrom(nuspecStream, false).Metadata.Tags ?? string.Empty;
 }
+
+// Uno.Sdk.Updater.props packs the public packages.json at this same path: if Uno.Sdk.Private moves it,
+// SdkFiles.PackagesJsonPackagePath has to move with it, so a moved file fails here.
+var manifestEntry = sdkZip.GetEntry(SdkFiles.PackagesJsonPackagePath);
+if (manifestEntry is null)
+{
+    var found = sdkZip.Entries
+        .Where(e => e.Name.Equals(SdkFiles.PackagesJsonFileName, StringComparison.OrdinalIgnoreCase))
+        .Select(e => e.FullName)
+        .DefaultIfEmpty("none");
+    throw new InvalidOperationException(
+        $"{UnoSdkPackageId} {unoVersion} has no {SdkFiles.PackagesJsonPackagePath} (packages.json found: {string.Join(", ", found)}).");
+}
+
+Console.WriteLine($"Evaluating {manifestEntry.FullName}");
+IEnumerable<ManifestGroup> inputManifest;
+using (var packageStream = manifestEntry.Open())
+{
+    inputManifest = await JsonSerializer.DeserializeAsync<IEnumerable<ManifestGroup>>(packageStream)
+        ?? throw new InvalidOperationException("Unable to parse the packages.json from the Sdk.");
+}
+
+var packagesJsonPath = Path.Combine(LocalFileSystem.UnoSdkDirectory, SdkFiles.PackagesJsonFileName);
+inputManifest = unoVersion.IsPreview
+? MergeLocalOverridesOnly(inputManifest, packagesJsonPath)  // keep only local VersionOverride entries
+: MergeLocalManifest(inputManifest, packagesJsonPath);      // full merge as before
+
+var manifest = new List<ManifestGroup>();
+foreach (var group in inputManifest)
+{
+    var updated = await UpdateGroup(group, unoVersion, client);
+    manifest.Add(updated);
+}
+
+var wroteChanges = false;
+WriteIfDifferent(packagesJsonPath, JsonSerializer.Serialize(manifest, SdkFiles.ManifestWriteOptions), ref wroteChanges);
 
 WriteBreak();
 
-if (wroteChanges && (string.IsNullOrEmpty(readMePath) || !File.Exists(readMePath)))
+// The ReadMe, Uno.Sdk.Updater.props and Uno.Sdk.Updater.targets come from the packages.json just written,
+// through the same code that --verify runs in CI, so the two can't disagree.
+Console.WriteLine("Writing the ReadMe, Uno.Sdk.Updater.props and Uno.Sdk.Updater.targets from packages.json");
+foreach (var file in SdkFiles.Regenerate(LocalFileSystem.UnoSdkDirectory, LocalFileSystem.TemplatesSourceDirectory, readMeTemplatePath, packageTags))
 {
-    Console.WriteLine($"The downloaded {UnoSdkPackageId} did not contain a ReadMe.md, using local template.");
-    readMePath = Path.Combine(LocalFileSystem.UnoSdkDirectory, "ReadMe.md");
-    File.Copy(Path.Combine(LocalFileSystem.UnoSdkUpdaterDirectory, "ReadMe.md"), readMePath, true);
+    Console.WriteLine($"File '{file}' updated");
     wroteChanges = true;
-}
-
-if (!string.IsNullOrEmpty(readMePath) && File.Exists(readMePath) &&
-    !string.IsNullOrEmpty(packagesJsonPath) && File.Exists(packagesJsonPath))
-{
-    var readMe = File.ReadAllText(readMePath);
-    var manifestJson = File.ReadAllText(packagesJsonPath);
-    var manifest = JsonSerializer.Deserialize<IEnumerable<ManifestGroup>>(manifestJson) ?? [];
-
-    foreach (var group in manifest)
-    {
-        readMe = Regex.Replace(readMe, Regex.Escape($"${group.Group}$"), group.Version);
-    }
-
-    readMe = Regex.Replace(readMe, Regex.Escape("$PackagesJson$"), manifestJson);
-
-    Console.WriteLine("Updated the ReadMe with the versions used by this pack of the Uno.Sdk.");
-    WriteIfDifferent(readMePath, readMe, ref wroteChanges);
-
-    CreateSdkProps(tags, unoVersion, readMePath, packagesJsonPath, relativePackagesJsonPath ?? "ERROR - Unable to determine path", ref wroteChanges);
 }
 
 if (wroteChanges)
@@ -162,73 +165,16 @@ else
 Console.WriteLine("Finished Uno.Sdk update.");
 
 static IEnumerable<ManifestGroup> MergeLocalManifest(IEnumerable<ManifestGroup> sdkManifest, string packagesJsonPath)
-{
-    var localManifest = JsonSerializer.Deserialize<IEnumerable<ManifestGroup>>(File.ReadAllText(packagesJsonPath))
-            ?? throw new InvalidOperationException("Unable to parse the packages.json from the Sdk.");
-    var mergedManifest = new List<ManifestGroup>(localManifest);
-    foreach (var group in sdkManifest)
-    {
-        if (mergedManifest.Any(x => x.Group == group.Group))
-        {
-            continue;
-        }
-
-        mergedManifest.Add(group);
-    }
-
-    return mergedManifest;
-}
+    => ManifestMerge.MergeLocalManifest(sdkManifest, ReadLocalManifest(packagesJsonPath));
 
 // Keep local versions as baseline. Only ensure local VersionOverride are present,
 // and bring in any brand-new groups that exist in the SDK manifest.
 static IEnumerable<ManifestGroup> MergeLocalOverridesOnly(IEnumerable<ManifestGroup> sdkManifest, string packagesJsonPath)
-{
-    var local = JsonSerializer.Deserialize<IEnumerable<ManifestGroup>>(File.ReadAllText(packagesJsonPath))
-               ?? throw new InvalidOperationException($"Unable to parse local packages.json at '{packagesJsonPath}'.");
+    => ManifestMerge.MergeLocalOverridesOnly(sdkManifest, ReadLocalManifest(packagesJsonPath));
 
-    // Start from LOCAL manifest -> prevents downgrades of existing groups
-    var map = local.ToDictionary(g => g.Group, g => g, StringComparer.OrdinalIgnoreCase);
-
-    // Keep local versions as the baseline to prevent downgrades.
-    // For groups that have local VersionOverride entries, merge them over the
-    // existing overrides in the map (local wins). This preserves any SDK overrides
-    // that local did not specify, and ensures a case-insensitive dictionary.
-    foreach (var lg in local)
-    {
-        if (lg.VersionOverride is { Count: > 0 } && map.TryGetValue(lg.Group, out var existing))
-        {
-            // Start from existing overrides so we don't drop SDK-provided keys
-            var merged = existing.VersionOverride is null
-                ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-                : new Dictionary<string, string>(existing.VersionOverride, StringComparer.OrdinalIgnoreCase);
-
-            foreach (var kv in lg.VersionOverride)
-            {
-                // Local overrides win (overwrite)
-                merged[kv.Key] = kv.Value;
-            }
-
-            map[lg.Group] = existing with { VersionOverride = merged };
-        }
-    }
-
-    foreach (var sg in sdkManifest)
-    {
-        if (!map.TryGetValue(sg.Group, out var existing))
-        {
-            // Add brand-new groups that exist in SDK but not locally
-            map[sg.Group] = sg;
-        }
-        else
-        {
-            // The SDK owns which packages belong to a group: a stale local list misses added
-            // packages (restore falls back to nuget.org) and keeps moved ones (duplicate entries).
-            map[sg.Group] = existing with { Packages = sg.Packages };
-        }
-    }
-
-    return map.Values;
-}
+static IEnumerable<ManifestGroup> ReadLocalManifest(string packagesJsonPath)
+    => JsonSerializer.Deserialize<IEnumerable<ManifestGroup>>(File.ReadAllText(packagesJsonPath))
+        ?? throw new InvalidOperationException($"Unable to parse local packages.json at '{packagesJsonPath}'.");
 
 static void WriteIfDifferent(string filePath, string content, ref bool didWriteChanges)
 {
@@ -242,88 +188,6 @@ static void WriteIfDifferent(string filePath, string content, ref bool didWriteC
     {
         Console.WriteLine($"File '{filePath}' skipped. Already up to date.");
     }
-}
-
-static void CreateSdkProps(string? tags, string unoVersion, string readMePath, string packagesJsonPath, string relativePackagesJsonPath, ref bool didWriteChanges)
-{
-    var props = new Dictionary<string, string>
-    {
-        { "PackageTags", tags ?? string.Empty },
-        { "SdkPackageId", UnoSdkPackageId },
-        { "SdkVersion", unoVersion },
-        { "PackageReadmeFile", Path.GetFileName(readMePath) }
-    };
-
-    var readMe = new MsBuildItem(Path.GetRelativePath(LocalFileSystem.UnoSdkDirectory, readMePath), new Dictionary<string, string>
-    {
-        { "Pack", bool.TrueString },
-        { "PackagePath", Path.GetFileName(readMePath) }
-    });
-
-    var packagesJson = new MsBuildItem(Path.GetRelativePath(LocalFileSystem.UnoSdkDirectory, packagesJsonPath), new Dictionary<string, string>
-    {
-        { "Pack", bool.TrueString },
-        { "PackagePath", relativePackagesJsonPath }
-    });
-
-    Console.WriteLine("Creating Sdk Updater Props for the Uno.Sdk");
-    var nuspecTargets = CreateMSBuildFile(props, readMe, packagesJson);
-    WriteIfDifferent(Path.Combine(LocalFileSystem.UnoSdkDirectory, "Uno.Sdk.Updater.props"), nuspecTargets, ref didWriteChanges);
-}
-
-static void CreateUpdaterTargets(IEnumerable<ManifestGroup> manifest, ref bool didWriteChanges)
-{
-    // Only the versions that Uno.Templates.csproj writes into the templates.
-    var props = new Dictionary<string, string>
-    {
-        { "UnoWasmBootstrapVersionNet10", GetManifestGroupVersionOverride(manifest, "WasmBootstrap", "net10.0") },
-        { "UnoWasmBootstrapVersionNet11", GetManifestGroupVersionOverride(manifest, "WasmBootstrap", "net11.0") },
-    };
-
-    var targets = CreateMSBuildFile(props);
-
-    Console.WriteLine("Creating Uno.Sdk.Updater.targets for the Templates to sync with the Sdk Versions.");
-    var outputPath = Path.Combine(LocalFileSystem.TemplatesSourceDirectory, "Uno.Sdk.Updater.targets");
-    WriteIfDifferent(outputPath, targets, ref didWriteChanges);
-}
-
-static string CreateMSBuildFile(IDictionary<string, string> props, params MsBuildItem[] items)
-{
-    var builder = new StringBuilder();
-    builder.AppendLine("<Project>");
-    builder.AppendLine("  <!-- This file is generated by the Uno.Sdk.Updater. Do not make manual changes. -->");
-    builder.AppendLine("  <PropertyGroup>");
-
-    foreach ((var key, var value) in props)
-    {
-        builder.AppendLine($"    <{key}>{value}</{key}>");
-    }
-
-    builder.AppendLine("  </PropertyGroup>");
-
-    if (items.Length != 0)
-    {
-        builder.AppendLine();
-        builder.AppendLine("  <ItemGroup>");
-        foreach (var item in items)
-        {
-            builder.AppendLine($"    {item.ToXml()}");
-        }
-        builder.AppendLine("  </ItemGroup>");
-    }
-    builder.AppendLine("</Project>");
-    return builder.ToString();
-}
-
-static string GetManifestGroupVersionOverride(IEnumerable<ManifestGroup> manifest, string groupId, string overrideKey)
-{
-    var group = manifest.First(x => x.Group == groupId);
-    if (group.VersionOverride is not null && group.VersionOverride.Count != 0)
-    {
-        return group.VersionOverride[overrideKey];
-    }
-
-    throw new InvalidOperationException($"No Version Overrides were found for {groupId} or the key {overrideKey}.");
 }
 
 static async Task<ManifestGroup> UpdateGroup(ManifestGroup group, NuGetVersion unoVersion, NuGetApiClient client)
@@ -437,14 +301,4 @@ static void WriteBreak()
 {
     Console.WriteLine("----------------------------------------------------");
     Console.WriteLine();
-}
-
-internal record MsBuildItem(string Include, IDictionary<string, string> Attributes, string ItemType = "None")
-{
-    public string ToXml()
-    {
-        var attributeList = Attributes.Select(x => $"{x.Key}=\"{x.Value}\"");
-        var attributes = string.Join(" ", attributeList);
-        return $"<{ItemType} Include=\"{Include}\" {attributes} />";
-    }
 }
