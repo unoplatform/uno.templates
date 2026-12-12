@@ -9,18 +9,15 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.2.0-dev.68 |
-| UnoExtensionsVersion | 8.1.0-dev.129 |
-| UnoToolkitVersion | 11.1.0-dev.31 |
-| UnoThemesVersion | 9.1.0-dev.67 |
-| UnoCSharpMarkupVersion | 7.1.0-dev.5 |
-| UnoReactorVersion | 0.2.0-dev.8 |
-| UnoHotTestingVersion | 0.1.0-dev.225 |
+| UnoVersion* | 7.2.0-dev.200 |
 | UnoWasmBootstrapVersion** | 10.1.1 |
 | UnoLoggingVersion | 1.7.0 |
 | UnoCoreLoggingSingletonVersion | 5.0.0 |
 | UnoDspTasksVersion | 1.4.0 |
 | UnoResizetizerVersion | 2.1.0-dev.5 |
+| UnoSdkExtrasVersion | 6.5.0-dev.8 |
+| UnoSettingsVersion | 2.1.0-dev.31 |
+| UnoHotDesignVersion | 2.2.0-dev.179 |
 | SkiaSharpVersion | 4.158.1 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
@@ -29,7 +26,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | MicrosoftLoggingVersion** | 10.0.16 |
 | MicrosoftIdentityClientVersion | 4.93.0 |
 | CommunityToolkitMvvmVersion | 8.4.2 |
-| PrismVersion | 9.0.537 |
+| UnoFontsVersion | 2.11.0-dev.5 |
 | AndroidMaterialVersion | 1.14.0.6 |
 | AndroidXSplashScreenVersion | 1.2.0.3 |
 | AndroidXAppCompatVersion | 1.8.0 |
@@ -46,6 +43,18 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | AndroidXFragmentVersion | 1.9.0 |
 | AndroidXLifecycleVersion | 2.11.0.1 |
 | MauiVersion** | 10.0.130 |
+| UnoCSharpMarkupVersion | 7.1.0-dev.5 |
+| UnoExtensionsVersion | 8.1.0-dev.154 |
+| UnoToolkitVersion | 11.1.0-dev.33 |
+| UnoThemesVersion | 9.1.0-dev.67 |
+| VlcNativeWindowsAssetsVersion | 3.0.24 |
+| MicrosoftWebView2Version | 1.0.4370.26 |
+| UnoAppMcpVersion | 2.1.0-dev.7 |
+| HarfBuzzSharpVersion | 15.0.0.1 |
+| UnoMauiVersion | 0.1.0-dev.10 |
+| UnoRetargetVersion | 0.1.0-dev.10 |
+| UnoReactorVersion | 0.2.0-dev.8 |
+| UnoHotTestingVersion | 0.1.0-dev.225 |
 
 <!-- VersionProperties:End -->
 
@@ -56,7 +65,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.2.0-dev.68",
+    "version": "7.2.0-dev.200",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -95,7 +104,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "versionOverride": {
       "net10.0": "10.1.1",
       "net11.0": "11.1.0-dev.9"
-    }
+    },
+    "versionProperty": "UnoWasmBootstrapVersion"
   },
   {
     "group": "OSLogging",
@@ -103,49 +113,56 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Uno.Extensions.Logging.OSLog",
       "Uno.Extensions.Logging.WebAssembly.Console"
-    ]
+    ],
+    "versionProperty": "UnoLoggingVersion"
   },
   {
     "group": "CoreLogging",
     "version": "5.0.0",
     "packages": [
       "Uno.Core.Extensions.Logging.Singleton"
-    ]
+    ],
+    "versionProperty": "UnoCoreLoggingSingletonVersion"
   },
   {
     "group": "Dsp",
     "version": "1.4.0",
     "packages": [
       "Uno.Dsp.Tasks"
-    ]
+    ],
+    "versionProperty": "UnoDspTasksVersion"
   },
   {
     "group": "Resizetizer",
     "version": "2.1.0-dev.5",
     "packages": [
       "Uno.Resizetizer"
-    ]
+    ],
+    "versionProperty": "UnoResizetizerVersion"
   },
   {
     "group": "sdkextras",
     "version": "6.5.0-dev.8",
     "packages": [
       "Uno.Sdk.Extras"
-    ]
+    ],
+    "versionProperty": "UnoSdkExtrasVersion"
   },
   {
     "group": "settings",
     "version": "2.1.0-dev.31",
     "packages": [
       "Uno.Settings.DevServer"
-    ]
+    ],
+    "versionProperty": "UnoSettingsVersion"
   },
   {
     "group": "hotdesign",
     "version": "2.2.0-dev.179",
     "packages": [
       "Uno.UI.HotDesign"
-    ]
+    ],
+    "versionProperty": "UnoHotDesignVersion"
   },
   {
     "group": "SkiaSharp",
@@ -160,35 +177,40 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "SkiaSharp.NativeAssets.macOS",
       "SkiaSharp.NativeAssets.Win32",
       "SkiaSharp.NativeAssets.WebAssembly"
-    ]
+    ],
+    "versionProperty": "SkiaSharpVersion"
   },
   {
     "group": "SvgSkia",
     "version": "5.2.3",
     "packages": [
       "Svg.Skia"
-    ]
+    ],
+    "versionProperty": "SvgSkiaVersion"
   },
   {
     "group": "WinAppSdk",
     "version": "2.5.1",
     "packages": [
       "Microsoft.WindowsAppSDK"
-    ]
+    ],
+    "versionProperty": "WinAppSdkVersion"
   },
   {
     "group": "WinAppSdkBuildTools",
     "version": "10.0.28000.3231",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools"
-    ]
+    ],
+    "versionProperty": "WinAppSdkBuildToolsVersion"
   },
   {
     "group": "WinAppSdkBuildToolsWinApp",
     "version": "0.8.0",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools.WinApp"
-    ]
+    ],
+    "versionProperty": "WinAppSdkBuildToolsWinAppVersion"
   },
   {
     "group": "MicrosoftLoggingConsole",
@@ -199,7 +221,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "versionOverride": {
       "net10.0": "10.0.16",
       "net11.0": "11.0.1"
-    }
+    },
+    "versionProperty": "MicrosoftLoggingVersion"
   },
   {
     "group": "MsalClient",
@@ -207,14 +230,16 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Microsoft.Identity.Client",
       "Microsoft.Identity.Client.Extensions.Msal"
-    ]
+    ],
+    "versionProperty": "MicrosoftIdentityClientVersion"
   },
   {
     "group": "Mvvm",
     "version": "8.4.2",
     "packages": [
       "CommunityToolkit.Mvvm"
-    ]
+    ],
+    "versionProperty": "CommunityToolkitMvvmVersion"
   },
   {
     "group": "Prism",
@@ -232,84 +257,96 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.Fonts.OpenSans",
       "Uno.Fonts.Fluent",
       "Uno.Fonts.Roboto"
-    ]
+    ],
+    "versionProperty": "UnoFontsVersion"
   },
   {
     "group": "AndroidMaterial",
     "version": "1.14.0.6",
     "packages": [
       "Xamarin.Google.Android.Material"
-    ]
+    ],
+    "versionProperty": "AndroidMaterialVersion"
   },
   {
     "group": "AndroidXSplashScreen",
     "version": "1.2.0.3",
     "packages": [
       "Xamarin.AndroidX.Core.SplashScreen"
-    ]
+    ],
+    "versionProperty": "AndroidXSplashScreenVersion"
   },
   {
     "group": "AndroidXAppCompat",
     "version": "1.8.0",
     "packages": [
       "Xamarin.AndroidX.AppCompat"
-    ]
+    ],
+    "versionProperty": "AndroidXAppCompatVersion"
   },
   {
     "group": "AndroidXRecyclerView",
     "version": "1.4.0.6",
     "packages": [
       "Xamarin.AndroidX.RecyclerView"
-    ]
+    ],
+    "versionProperty": "AndroidXRecyclerViewVersion"
   },
   {
     "group": "AndroidXActivity",
     "version": "1.13.0.1",
     "packages": [
       "Xamarin.AndroidX.Activity"
-    ]
+    ],
+    "versionProperty": "AndroidXActivityVersion"
   },
   {
     "group": "AndroidXBrowser",
     "version": "1.10.0.1",
     "packages": [
       "Xamarin.AndroidX.Browser"
-    ]
+    ],
+    "versionProperty": "AndroidXBrowserVersion"
   },
   {
     "group": "AndroidXSwipeRefreshLayout",
     "version": "1.2.0.3",
     "packages": [
       "Xamarin.AndroidX.SwipeRefreshLayout"
-    ]
+    ],
+    "versionProperty": "AndroidXSwipeRefreshLayoutVersion"
   },
   {
     "group": "AndroidXLeanback",
     "version": "1.2.0.4",
     "packages": [
       "Xamarin.AndroidX.Leanback"
-    ]
+    ],
+    "versionProperty": "AndroidXLeanbackVersion"
   },
   {
     "group": "AndroidXCarApp",
     "version": "1.7.0.4",
     "packages": [
       "Xamarin.AndroidX.Car.App.App"
-    ]
+    ],
+    "versionProperty": "AndroidXCarAppVersion"
   },
   {
     "group": "AndroidXWear",
     "version": "1.4.0.2",
     "packages": [
       "Xamarin.AndroidX.Wear"
-    ]
+    ],
+    "versionProperty": "AndroidXWearVersion"
   },
   {
     "group": "AndroidXWearTiles",
     "version": "1.6.2",
     "packages": [
       "Xamarin.AndroidX.Wear.Tiles"
-    ]
+    ],
+    "versionProperty": "AndroidXWearTilesVersion"
   },
   {
     "group": "AndroidXNavigation",
@@ -319,7 +356,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Xamarin.AndroidX.Navigation.Fragment",
       "Xamarin.AndroidX.Navigation.Runtime",
       "Xamarin.AndroidX.Navigation.Common"
-    ]
+    ],
+    "versionProperty": "AndroidXNavigationVersion"
   },
   {
     "group": "AndroidXCollection",
@@ -327,7 +365,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Xamarin.AndroidX.Collection",
       "Xamarin.AndroidX.Collection.Ktx"
-    ]
+    ],
+    "versionProperty": "AndroidXCollectionVersion"
   },
   {
     "group": "AndroidXFragment",
@@ -335,14 +374,16 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Xamarin.AndroidX.Fragment",
       "Xamarin.AndroidX.Fragment.Ktx"
-    ]
+    ],
+    "versionProperty": "AndroidXFragmentVersion"
   },
   {
     "group": "AndroidXLifecycle",
     "version": "2.11.0.1",
     "packages": [
       "Xamarin.AndroidX.Lifecycle.LiveData"
-    ]
+    ],
+    "versionProperty": "AndroidXLifecycleVersion"
   },
   {
     "group": "Maui",
@@ -354,7 +395,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "versionOverride": {
       "net10.0": "10.0.130",
       "net11.0": "11.0.20"
-    }
+    },
+    "versionProperty": "MauiVersion"
   },
   {
     "group": "CSharpMarkup",
@@ -362,11 +404,12 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Uno.WinUI.Markup",
       "Uno.Extensions.Markup.Generators"
-    ]
+    ],
+    "versionProperty": "UnoCSharpMarkupVersion"
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.129",
+    "version": "8.1.0-dev.154",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -394,11 +437,12 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.Extensions.Logging.Serilog",
       "Uno.Extensions.Storage.WinUI",
       "Uno.HotTesting.Reactive"
-    ]
+    ],
+    "versionProperty": "UnoExtensionsVersion"
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.31",
+    "version": "11.1.0-dev.33",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -407,7 +451,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.Toolkit.WinUI.Markup",
       "Uno.Toolkit.Skia.WinUI",
       "Uno.Toolkit.WinUI.Simple"
-    ]
+    ],
+    "versionProperty": "UnoToolkitVersion"
   },
   {
     "group": "Themes",
@@ -419,35 +464,40 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "Uno.Cupertino.WinUI",
       "Uno.Simple.WinUI",
       "Uno.Simple.WinUI.Markup"
-    ]
+    ],
+    "versionProperty": "UnoThemesVersion"
   },
   {
     "group": "VlcNativeWindowsAssets",
     "version": "3.0.24",
     "packages": [
       "VideoLAN.LibVLC.Windows"
-    ]
+    ],
+    "versionProperty": "VlcNativeWindowsAssetsVersion"
   },
   {
     "group": "MicrosoftWebView2",
     "version": "1.0.4370.26",
     "packages": [
       "Microsoft.Web.WebView2"
-    ]
+    ],
+    "versionProperty": "MicrosoftWebView2Version"
   },
   {
     "group": "AppMcp",
     "version": "2.1.0-dev.7",
     "packages": [
       "Uno.UI.App.Mcp"
-    ]
+    ],
+    "versionProperty": "UnoAppMcpVersion"
   },
   {
     "group": "MauiCompatibility",
     "version": "10.0.130",
     "packages": [
       "Microsoft.Maui.Controls.Compatibility"
-    ]
+    ],
+    "versionProperty": "MauiVersion"
   },
   {
     "group": "HarfBuzzSharp",
@@ -460,7 +510,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
       "HarfBuzzSharp.NativeAssets.macOS",
       "HarfBuzzSharp.NativeAssets.Win32",
       "HarfBuzzSharp.NativeAssets.WebAssembly"
-    ]
+    ],
+    "versionProperty": "HarfBuzzSharpVersion"
   },
   {
     "group": "UnoMaui",
@@ -468,21 +519,24 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Uno.Maui.Embedding",
       "Uno.Maui.Handlers"
-    ]
+    ],
+    "versionProperty": "UnoMauiVersion"
   },
   {
     "group": "UnoRetarget",
     "version": "0.1.0-dev.10",
     "packages": [
       "Uno.WinUI.Retarget"
-    ]
+    ],
+    "versionProperty": "UnoRetargetVersion"
   },
   {
     "group": "Reactor",
     "version": "0.2.0-dev.8",
     "packages": [
       "Uno.Microsoft.UI.Reactor"
-    ]
+    ],
+    "versionProperty": "UnoReactorVersion"
   },
   {
     "group": "hottesting",
@@ -490,7 +544,8 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
-    ]
+    ],
+    "versionProperty": "UnoHotTestingVersion"
   }
 ]
 ```
