@@ -16,7 +16,7 @@ Add an **Aspire** option to the `unoapp` template. Selecting it adds an Aspire A
 | `useAspire` | computed | `aspire && useDependencyInjection`, with the `desktop` or `wasm` platform |
 | `useAspireServer` | computed | `useAspire && server` |
 
-The option needs dependency injection: `UseServiceDefaults()` is a host builder extension. It also needs the `desktop` or `wasm` platform, the heads the AppHost starts; without one, it is ignored. With one, `--aspire` turns dependency injection on unless `--dependencyInjection false` is given, in which case it is ignored. It is not part of the `blank` or `recommended` presets.
+The option needs dependency injection: `UseAspire()` is a host builder extension. It also needs the `desktop` or `wasm` platform, the heads the AppHost starts; without one, it is ignored. With one, `--aspire` turns dependency injection on unless `--dependencyInjection false` is given, in which case it is ignored. It is not part of the `blank` or `recommended` presets.
 
 The option does not need the Server: without one, the AppHost starts the app alone and the dashboard still shows its logs, traces and metrics.
 
@@ -33,7 +33,7 @@ Mobile and Windows heads are not added: the Android emulator needs a network sec
 
 Changes to existing projects:
 
-- **App:** `Aspire` in `UnoFeatures`, `.UseServiceDefaults()` on the host builder. With the Server, `ApiClient:Url` in `appsettings.development.json` is `https+http://api`, the Server's Aspire name, and `services:api` holds the Server's local address: a head started from the AppHost gets the Server's address from it, and one started from the IDE, as the mobile and Windows heads are, calls the local address as before.
+- **App:** `Aspire` in `UnoFeatures`, `.UseAspire()` on the host builder. With the Server, `ApiClient:Url` in `appsettings.development.json` is `https+http://api`, the Server's Aspire name, and `services:api` holds the Server's local address: a head started from the AppHost gets the Server's address from it, and one started from the IDE, as the mobile and Windows heads are, calls the local address as before.
 - **Server:** with Aspire, references ServiceDefaults, calls `AddServiceDefaults()` and `MapDefaultEndpoints()`, and with Serilog forwards its logs to the other logging providers so they reach the dashboard. With the WebAssembly platform, it also allows the origin the AppHost passes in `Cors:Origin`, and no other.
 
 ## Versions
