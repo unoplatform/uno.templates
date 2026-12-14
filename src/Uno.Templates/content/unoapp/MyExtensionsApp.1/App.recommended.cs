@@ -137,7 +137,7 @@ public partial class App : Application
 #endif
 #if useAspire
                 // Service discovery, resilience and telemetry when started from the Aspire AppHost
-                .UseServiceDefaults()
+                .UseAspire()
 #endif
 #if (useServer && (useHttpKiota || useHttpRefit))
                 // Register Json serializers (ISerializer and ISerializer)
