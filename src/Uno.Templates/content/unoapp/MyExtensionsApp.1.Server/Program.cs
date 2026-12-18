@@ -60,6 +60,16 @@ try
     }
 
     app.UseHttpsRedirection();
+#if useWasmMultiThreading
+
+    // WebAssembly multithreading requires the app to be cross-origin isolated.
+    app.Use(async (context, next) =>
+    {
+        context.Response.Headers["Cross-Origin-Opener-Policy"] = "same-origin";
+        context.Response.Headers["Cross-Origin-Embedder-Policy"] = "require-corp";
+        await next();
+    });
+#endif
 #if useWasm
 
     app.UseUnoFrameworkFiles();

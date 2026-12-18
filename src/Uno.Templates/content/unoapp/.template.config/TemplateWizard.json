@@ -104,9 +104,7 @@
 					"vscode": "true",
 					"wasmPwaManifest": "true",
 					"mauiEmbedding": "false",
-					// WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-					// https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-					//"wasmMultiThreading": "false",
+					"wasmMultiThreading": "false",
 					"dspGenerator": "false",
 					"hotTesting": "false",
 					"themeService": "false",
@@ -147,9 +145,7 @@
 					"vscode": "true",
 					"wasmPwaManifest": "true",
 					"mauiEmbedding": "false",
-					// WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-					// https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-					//"wasmMultiThreading": "false",
+					"wasmMultiThreading": "false",
 					"dspGenerator": "false",
 					"hotTesting": "true",
 					"themeService": "true",
@@ -224,10 +220,7 @@
 			{
 				"Title": "",
 				"SectionType": "MultiSelect",
-				// WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-				// https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-				//"SymbolIds": [ "toolkit", "mauiEmbedding", "server", "wasmMultiThreading", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaElement" ]
-				"SymbolIds": [ "sample", "toolkit", "hotTesting", "shell", "mauiEmbedding", "server", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaPlayerElement" ]
+				"SymbolIds": [ "sample", "toolkit", "hotTesting", "shell", "mauiEmbedding", "server", "wasmMultiThreading", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaPlayerElement" ]
 			},
 			{
 				"SectionType": "MultiSelect",
@@ -743,17 +736,19 @@
 				}
 			}
 		},
-		// WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-		// https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-		// "wasmMultiThreading": {
-		// 	"Icon": "/Assets/Features.WasmMultiThreading.svg",
-		// 	"Requires": {
-		// 		"platforms": {
-		// 			"RequiredValues": [ "wasm" ],
-		// 			"MoreInformation": "WebAssembly platform is required"
-		// 		}
-		// 	}
-		// },
+		"wasmMultiThreading": {
+			"Icon": "/Assets/Features.WasmMultiThreading.svg",
+			"Requires": {
+				"platforms": {
+					"RequiredValues": [ "wasm" ],
+					"MoreInformation": "WebAssembly platform is required"
+				},
+				"tfm": {
+					"RequiredValues": [ "net10.0" ],
+					"MoreInformation": "Only supported on net10.0"
+				}
+			}
+		},
 		"mauiEmbedding": {
 			"Icon": "/Assets/Features.EmbedMAUI.svg",
 			"Requires": {
@@ -823,9 +818,7 @@
 		"vscode",
 		"wasmPwaManifest",
 		"mauiEmbedding",
-		// WASM multithreading stays off until WebAssembly threads work in Uno Platform apps: re-enable it once
-		// https://github.com/unoplatform/uno-private/issues/1339 is done (see https://github.com/unoplatform/uno.templates/issues/848).
-		//"wasmMultiThreading",
+		"wasmMultiThreading",
 		"dspGenerator",
 		"themeService",
 		"continuousIntegration",

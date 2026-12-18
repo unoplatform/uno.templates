@@ -114,7 +114,7 @@ Describe 'Test-WizardIcons.ps1' {
 	}
 
 	It 'keeps the icons of a commented-out option that is on the kept list' {
-		$config = New-Config -Named 'Features.A.svg' -CommentedOut 'Features.WasmMultiThreading.svg' -Files ((Get-AllVariants 'Features.A.svg') + (Get-AllVariants 'Features.WasmMultiThreading.svg'))
+		$config = New-Config -Named 'Features.A.svg' -CommentedOut 'Platforms.tvOS.svg' -Files ((Get-AllVariants 'Features.A.svg') + (Get-AllVariants 'Platforms.tvOS.svg'))
 
 		$result = Invoke-Check $config
 

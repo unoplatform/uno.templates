@@ -129,6 +129,18 @@
       <!--#endif-->
     </UnoFeatures>
   </PropertyGroup>
+  <!--#if (useWasmMultiThreading)-->
+
+  <!--
+    Enable WebAssembly multithreading
+    https://platform.uno/docs/articles/features/wasm-multithreading.html
+
+    NOTE: This feature is still considered experimental by the .NET team, and is only supported on net10.0.
+  -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
+    <WasmEnableThreads>true</WasmEnableThreads>
+  </PropertyGroup>
+  <!--#endif-->
   <!--#if (useUITests)-->
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug' or '$(IsUiAutomationMappingEnabled)'=='True'">
