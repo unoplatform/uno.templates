@@ -9,7 +9,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.2.0-dev.364 |
+| UnoVersion* | 7.2.0-dev.369 |
 | UnoWasmBootstrapVersion** | 10.1.1 |
 | UnoLoggingVersion | 1.7.0 |
 | UnoCoreLoggingSingletonVersion | 5.0.0 |
@@ -65,7 +65,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.2.0-dev.364",
+    "version": "7.2.0-dev.369",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
