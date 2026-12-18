@@ -50,6 +50,21 @@ public class NuGetApiClientTests
         Assert.IsTrue(await client.ValidatePackage("Uno.Tests.UnboundedParent", "1.0.0"));
     }
 
+    // The clients below target Uno.WinUI 7.0.0.
+    [TestMethod]
+    [DataRow("[7.0.0]", true, DisplayName = "Exact version, targeted")]
+    [DataRow("[7.0.0, 8.0.0)", true, DisplayName = "Range containing the target")]
+    [DataRow("[6.0.0]", false, DisplayName = "Exact version, not targeted")]
+    [DataRow("[8.0.0, 9.0.0)", false, DisplayName = "Range above the target")]
+    public async Task ValidatePackage_UnoWinUIVersionRange_ChecksTheTarget(string range, bool expected)
+    {
+        var packageId = $"Uno.Tests.UnoWinUIRange{string.Concat(range.Where(char.IsDigit))}";
+        using var client = CreateClient(
+            (packageId, $"""<dependency id="Uno.WinUI" version="{range}" />"""));
+
+        Assert.AreEqual(expected, await client.ValidatePackage(packageId, "1.0.0"));
+    }
+
     private static NuGetApiClient CreateClient(params (string PackageId, string Dependencies)[] packages) =>
         new(new NuspecHandler(packages)) { UnoVersion = "7.0.0" };
 
