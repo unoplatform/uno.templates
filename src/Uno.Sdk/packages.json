@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.2.0-dev.369",
+    "version": "7.2.0-dev.383",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -345,7 +345,7 @@
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.219",
+    "version": "8.1.0-dev.225",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -476,7 +476,7 @@
   },
   {
     "group": "hottesting",
-    "version": "0.1.0-dev.241",
+    "version": "0.2.0-dev.3",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
