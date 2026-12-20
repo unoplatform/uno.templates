@@ -51,13 +51,13 @@ Changes to existing projects:
 
 ## Prerequisites
 
-The template references packages that are not released yet:
+The template needs, both in the `Uno.Sdk` version this repository is on:
 
 - The `Aspire` UnoFeature in the `Uno.Sdk`.
-- `Uno.Extensions.Aspire` and `Uno.Extensions.Aspire.Hosting`.
+- `Uno.Extensions.Aspire` and `Uno.Extensions.Aspire.Hosting`, in a build where the app's call is named `UseAspire()`.
 
 ## Validation
 
 - `build/Test-WizardOptions.ps1` and `build/Test-WizardIcons.ps1` pass.
 - Generated with `-preset recommended -server -aspire -platforms desktop wasm`, built with no warnings, and run from the AppHost: the desktop and WebAssembly heads called the Server by name, and the trace showed both the app and the Server.
-- CI builds `-aspire` with and without the Server. Those scenarios fail until the prerequisites are released.
+- CI builds `-aspire` with and without the Server.
