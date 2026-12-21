@@ -1063,7 +1063,7 @@
         "datatype": "bool",
         "cases": [
           {
-            "condition": "(aspire && (platforms == desktop || platforms == wasm))",
+            "condition": "((platforms == desktop || platforms == wasm) && aspire)",
             "value": "true"
           },
           {
@@ -2928,36 +2928,42 @@
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 17000, "high": 17300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireHttpsPort$"
     },
     "aspireHttpPort": {
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 15000, "high": 15300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireHttpPort$"
     },
     "aspireOtlpHttpsPort": {
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 21000, "high": 21300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireOtlpHttpsPort$"
     },
     "aspireOtlpHttpPort": {
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 19000, "high": 19300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireOtlpHttpPort$"
     },
     "aspireResourceHttpsPort": {
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 22000, "high": 22300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireResourceHttpsPort$"
     },
     "aspireResourceHttpPort": {
       "type": "generated",
       "generator": "port",
       "parameters": { "low": 20000, "high": 20300 },
+      "condition": "(useAspire)",
       "replaces": "$AspireResourceHttpPort$"
     }
   },
