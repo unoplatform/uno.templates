@@ -88,7 +88,15 @@ try
     }
 #endif
 
+#if (useAspireServer && useIOS)
+    // The iOS simulator calls the API over http: it does not trust the development certificate.
+    if (!app.Environment.IsDevelopment())
+    {
+        app.UseHttpsRedirection();
+    }
+#else
     app.UseHttpsRedirection();
+#endif
 #if useWasmMultiThreading
 
     // WebAssembly multithreading requires the app to be cross-origin isolated.

@@ -32,5 +32,30 @@ api.WithEnvironment("Cors__Origin", wasm.GetEndpoint("http"));
 app.AddWebAssembly();
 #endif
 #endif
+#if (useAndroid)
+
+// Start the Android head from the dashboard: it asks for an emulator.
+#if (useAspireServer)
+app.AddAndroidEmulator()
+    .WithReference(api)
+    .WaitFor(api);
+#else
+app.AddAndroidEmulator();
+#endif
+#endif
+#if (useIOS)
+
+// Start the iOS head from the dashboard: it asks for a simulator. It needs a Mac with Xcode.
+if (OperatingSystem.IsMacOS())
+{
+#if (useAspireServer)
+    app.AddiOSSimulator()
+        .WithReference(api)
+        .WaitFor(api);
+#else
+    app.AddiOSSimulator();
+#endif
+}
+#endif
 
 builder.Build().Run();
