@@ -33,6 +33,8 @@ try
     var builder = WebApplication.CreateBuilder(args);
 #if (useSerilog && useAspireServer)
     SerilogHostBuilderExtensions.UseSerilog(builder.Host, providers: providers);
+    // Serilog writes to the console: keep only the providers AddServiceDefaults adds (OpenTelemetry).
+    builder.Logging.ClearProviders();
 #elif (useSerilog)
     SerilogHostBuilderExtensions.UseSerilog(builder.Host);
 #endif

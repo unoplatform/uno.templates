@@ -147,7 +147,7 @@ runs:
             "BlankTests;Linux;unoapp;-skip -tests unit ui"
             "RecommendedSampleTests;Linux;unoapp;-skip -preset recommended --sample -tests unit ui"
             # Aspire adds an AppHost and an UnoFeature, with and without the Server: one OS builds them.
-            "AspireServer;Linux;unoapp;-skip -preset recommended -server -aspire"
+            "AspireServer;Linux;unoapp;-skip -preset recommended -server -aspire -log serilog"
             "AspireBlank;Linux;unoapp;-skip -aspire"
         );
 
