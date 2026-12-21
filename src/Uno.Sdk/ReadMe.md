@@ -46,7 +46,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | UnoCSharpMarkupVersion | 7.1.0-dev.5 |
 | UnoExtensionsVersion | 8.1.0-dev.225 |
 | UnoToolkitVersion | 11.1.0-dev.35 |
-| UnoThemesVersion | 9.1.0-dev.67 |
+| UnoThemesVersion | 9.1.0-dev.135 |
 | VlcNativeWindowsAssetsVersion | 3.0.24 |
 | MicrosoftWebView2Version | 1.0.4402.50 |
 | UnoAppMcpVersion | 2.1.0-dev.7 |
@@ -456,7 +456,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.67",
+    "version": "9.1.0-dev.135",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
