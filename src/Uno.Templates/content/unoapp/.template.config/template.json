@@ -980,6 +980,11 @@
       "datatype": "bool",
       "value": "(appThemeEvaluator == 'material')"
     },
+    "useFluent": {
+      "type": "computed",
+      "datatype": "bool",
+      "value": "(appThemeEvaluator == 'fluent')"
+    },
     "useCupertino": {
       "type": "computed",
       "datatype": "bool",
@@ -2617,8 +2622,7 @@
         "cases": [
           {
             "condition": "(appThemeEvaluator == 'fluent')",
-            "value": "
-       xmlns:uf=\"using:Uno.Fluent\""
+            "value": "\r\n       xmlns:uf=\"using:Uno.Fluent\""
           },
           {
             "condition": "(appThemeEvaluator == 'material')",
