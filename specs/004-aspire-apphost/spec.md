@@ -24,16 +24,16 @@ The option does not need the Server: without one, the AppHost starts the app alo
 
 | Project or file | When | Notes |
 |---|---|---|
-| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. The `http` profile also sets `ASPIRE_ALLOW_UNSECURED_TRANSPORT`: the AppHost does not start on an `http` address without it. Adds the app with `AddUnoProject`, a desktop head when `desktop` is a platform, and a WebAssembly head when `wasm` is, started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. |
+| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. The `http` profile also sets `ASPIRE_ALLOW_UNSECURED_TRANSPORT`: the AppHost does not start on an `http` address without it. Adds the app with `AddUnoProject` and one head per platform: desktop, which starts with the AppHost, and WebAssembly, the Android emulator and the iOS simulator, each started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. With the iOS head, the Server does not redirect to `https` in Development: the simulator calls it over `http`, since it does not trust the development certificate. |
 | `aspire.config.json` | `useAspire` | Points `aspire run` at the AppHost. |
 | `MyExtensionsApp.1.ServiceDefaults` | `useAspireServer` | Aspire's standard service defaults: OpenTelemetry, health checks, service discovery, resilience. |
 | IDE run configurations | `useAspire` | An AppHost launch target in Rider (`rider`) and VS Code (`vscode`), using the `https` profile. |
 
-Mobile and Windows heads are not added. `Uno.Extensions.Aspire.Hosting` has Android and iOS heads (`AddAndroidEmulator`, `AddAndroidDevice`, `AddiOSSimulator`, `AddiOSDevice`), which the template does not use yet, and no Windows head. The app still runs on those platforms from the IDE.
+The Android and iOS heads are added only next to a desktop or WebAssembly head: with mobile platforms alone the option is still ignored. The iOS head is added only when the AppHost runs on a Mac. Heads for physical devices (`AddAndroidDevice`, `AddiOSDevice`) are not added, and `Uno.Extensions.Aspire.Hosting` has no Windows head: the app still runs there from the IDE.
 
 Changes to existing projects:
 
-- **App:** `Aspire` in `UnoFeatures`, `.UseAspire()` on the host builder. With the Server, `ApiClient:Url` in `appsettings.development.json` is `https+http://api`, the Server's Aspire name, and `services:api` holds the Server's local address: a head started from the AppHost gets the Server's address from it, and one started from the IDE, as the mobile and Windows heads are, calls the local address as before.
+- **App:** `Aspire` in `UnoFeatures`, `.UseAspire()` on the host builder. With the Server, `ApiClient:Url` in `appsettings.development.json` is `https+http://api`, the Server's Aspire name, and `services:api` holds the Server's local address: a head started from the AppHost gets the Server's address from it, and one started from the IDE, as the Windows head is, calls the local address as before.
 - **Server:** with Aspire, references ServiceDefaults, calls `AddServiceDefaults()` and `MapDefaultEndpoints()`, and with Serilog forwards its logs to the other logging providers so they reach the dashboard. With the WebAssembly platform, it also allows the origin the AppHost passes in `Cors:Origin`, and no other.
 
 ## Versions
