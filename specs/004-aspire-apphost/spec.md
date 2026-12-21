@@ -24,12 +24,12 @@ The option does not need the Server: without one, the AppHost starts the app alo
 
 | Project or file | When | Notes |
 |---|---|---|
-| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. Adds the app with `AddUnoProject`, a desktop head when `desktop` is a platform, and a WebAssembly head when `wasm` is, started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. |
+| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. The `http` profile also sets `ASPIRE_ALLOW_UNSECURED_TRANSPORT`: the AppHost does not start on an `http` address without it. Adds the app with `AddUnoProject`, a desktop head when `desktop` is a platform, and a WebAssembly head when `wasm` is, started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. |
 | `aspire.config.json` | `useAspire` | Points `aspire run` at the AppHost. |
 | `MyExtensionsApp.1.ServiceDefaults` | `useAspireServer` | Aspire's standard service defaults: OpenTelemetry, health checks, service discovery, resilience. |
 | IDE run configurations | `useAspire` | An AppHost launch target in Rider (`rider`) and VS Code (`vscode`), using the `https` profile. |
 
-Mobile and Windows heads are not added: the Android emulator needs a network security config for the emulator's host address, and the Windows head and the iOS simulator head are not released yet. The app still runs on those platforms from the IDE.
+Mobile and Windows heads are not added. `Uno.Extensions.Aspire.Hosting` has Android and iOS heads (`AddAndroidEmulator`, `AddAndroidDevice`, `AddiOSSimulator`, `AddiOSDevice`), which the template does not use yet, and no Windows head. The app still runs on those platforms from the IDE.
 
 Changes to existing projects:
 
@@ -39,7 +39,7 @@ Changes to existing projects:
 ## Versions
 
 - `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet`: `$(AspireVersion)` in `src/Directory.Build.targets`.
-- `Uno.Extensions.Aspire.Hosting`: the AppHost is not an `Uno.Sdk` project, so it takes `$(UnoExtensionsVersion)`, which `Uno.Sdk.Updater` writes from the `Extensions` group of the `Uno.Sdk` manifest. The AppHost and the app's `Uno.Extensions.Aspire` are on the same version when the template is created; after an `Uno.Sdk` update in `global.json`, the AppHost's package is updated by hand, as the generated `Directory.Packages.props` says.
+- `Uno.Extensions.Aspire.Hosting`: the AppHost is not an `Uno.Sdk` project, so it takes `$(UnoExtensionsVersion)`, which `Uno.Sdk.Updater` writes from the `Extensions` group of the `Uno.Sdk` manifest. The AppHost and the app's `Uno.Extensions.Aspire` are on the same version when the template is created with `dotnet new`. The wizard can pick another `Uno.Sdk` version and does not update this package, so the two can differ there; after an `Uno.Sdk` update in `global.json`, the AppHost's package is updated by hand, as the generated `Directory.Packages.props` says.
 - ServiceDefaults packages: `$(AspireServiceDefaultsExtensionsVersion)` and `$(AspireServiceDefaultsOpenTelemetryVersion)` in `src/Directory.Build.targets`, the versions the `aspire-servicedefaults` template of `$(AspireVersion)` uses. They are updated with `AspireVersion`.
 
 ## Wizard
