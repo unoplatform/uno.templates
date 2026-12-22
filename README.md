@@ -55,6 +55,7 @@ Run `dotnet new unoapp --help` for the full list. These are the ones you will re
 | `--toolkit` | `-toolkit` | `true`, `false` | depends on preset |
 | `--dsp` | `-dsp` | `true`, `false` | depends on preset |
 | `--hot-testing` | `-hot-testing` | `true`, `false` | depends on preset |
+| `--wasm-multi-threading` | `-wasm-multi-threading` | `true`, `false` | `false` |
 | `--continuous-integration` | `-ci` | `none`, `azure`, `github` | `none` |
 | `--skip-restore` | `-skip` | `true`, `false` | `false` |
 

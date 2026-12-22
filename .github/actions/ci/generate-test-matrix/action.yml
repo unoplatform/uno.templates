@@ -140,6 +140,9 @@ runs:
             "CupertinoTheme;Linux;unoapp;-skip -preset recommended -theme cupertino"
             "Svg;Linux;unoapp;-skip -svg"
             "MediaPlayerElement;Linux;unoapp;-skip -mpe"
+            # WebAssembly multithreading is .NET 10 only: the net11 jobs leave these out (see Get-Matrix).
+            "WasmMultiThreading;Linux;unoapp;-skip -platforms wasm --wasm-multi-threading"
+            "WasmMultiThreadingServer;Linux;unoapp;-skip -platforms wasm --wasm-multi-threading -server"
             # The UI test project, without and with the sample's second page: https://github.com/unoplatform/uno.templates/issues/2338
             "BlankTests;Linux;unoapp;-skip -tests unit ui"
             "RecommendedSampleTests;Linux;unoapp;-skip -preset recommended --sample -tests unit ui"
@@ -168,12 +171,13 @@ runs:
                 @{ Name = 'net10'; UnoCheckArguments = '' },
                 @{ Name = 'net11'; UnoCheckArguments = '--pre-major' }))
             {
-                $groupCount = [Math]::Ceiling($osTests.Count / $groupSize)
+                $tfmTests = @($osTests | Where-Object { $tfm.Name -eq 'net10' -or $_ -notmatch '--wasm-multi-threading' })
+                $groupCount = [Math]::Ceiling($tfmTests.Count / $groupSize)
 
                 for ($g = 0; $g -lt $groupCount; $g++)
                 {
                     # Round-robin, so expensive neighbours in the list end up in different groups
-                    $groupTests = for ($i = $g; $i -lt $osTests.Count; $i += $groupCount) { $osTests[$i] + " -tfm $($tfm.Name).0" }
+                    $groupTests = for ($i = $g; $i -lt $tfmTests.Count; $i += $groupCount) { $tfmTests[$i] + " -tfm $($tfm.Name).0" }
 
                     $matrixGroups += @{
                         'groupName' = "Group$($matrixGroups.Count)_$($tfm.Name)"

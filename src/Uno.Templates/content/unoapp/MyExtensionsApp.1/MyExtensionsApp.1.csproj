@@ -118,6 +118,9 @@
       <!--#if (useWebGpuRenderer)-->
       WebGpu;
       <!--#endif-->
+      <!--#if (useWasmMultiThreading)-->
+      WasmMultithreading;
+      <!--#endif-->
       <!--#if (useAndroidTV)-->
       AndroidTV;
       <!--#endif-->
