@@ -89,8 +89,9 @@ try
 #endif
 
 #if (useAspireServer && useIOS)
-    // The iOS simulator calls the API over http: it does not trust the development certificate.
-    if (!app.Environment.IsDevelopment())
+    // The AppHost turns this off for its iOS simulator head, which calls the API over http:
+    // the simulator does not trust the development certificate.
+    if (app.Configuration.GetValue("HttpsRedirection:Enabled", true))
     {
         app.UseHttpsRedirection();
     }

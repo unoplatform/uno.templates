@@ -49,6 +49,9 @@ app.AddAndroidEmulator();
 if (OperatingSystem.IsMacOS())
 {
 #if (useAspireServer)
+    // The simulator calls the API over http, so the Server does not redirect it to https.
+    api.WithEnvironment("HttpsRedirection__Enabled", "false");
+
     app.AddiOSSimulator()
         .WithReference(api)
         .WaitFor(api);
