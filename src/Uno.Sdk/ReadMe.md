@@ -17,7 +17,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | UnoResizetizerVersion | 2.0.1 |
 | UnoSdkExtrasVersion | 6.5.1 |
 | UnoSettingsVersion | 2.1.1 |
-| UnoHotDesignVersion | 2.2.0-dev.230 |
+| UnoHotDesignVersion | 2.2.1 |
 | SkiaSharpVersion | 4.158.1 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
@@ -157,7 +157,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.230",
+    "version": "2.2.1",
     "packages": [
       "Uno.UI.HotDesign"
     ],
