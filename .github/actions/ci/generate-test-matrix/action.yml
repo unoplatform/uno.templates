@@ -91,6 +91,8 @@ runs:
             "SimpleToolkit;!macOS;unoapp;-skip -preset recommended -theme simple -toolkit",
             "SimpleMarkup;!macOS;unoapp;-skip -preset blank -theme simple -markup csharp",
             "SimpleRecommendedMarkup;!macOS;unoapp;-skip -preset recommended -theme simple -markup csharp",
+            "FluentRecommended;!macOS;unoapp;-skip -preset recommended -theme fluent",
+            "FluentToolkit;!macOS;unoapp;-skip -preset blank -theme fluent -toolkit",
 
             "RecommendedSample;!macOS;unoapp;-skip -preset recommended --sample",
             "RecommendedSampleMvvm;!macOS;unoapp;-skip -preset recommended --sample -presentation mvvm",
