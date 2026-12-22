@@ -11,7 +11,8 @@ public class SdkFilesTests
         [
           { "group": "Core", "version": "7.1.0-dev.500", "packages": [ "Uno.WinUI" ] },
           { "group": "WasmBootstrap", "version": "10.0.98", "packages": [ "Uno.Wasm.Bootstrap" ], "versionOverride": { "net10.0": "10.1.1", "net11.0": "11.1.0-dev.5" }, "versionProperty": "UnoWasmBootstrapVersion" },
-          { "group": "CSharpMarkup", "version": "7.0.1", "packages": [ "Uno.WinUI.Markup" ], "versionProperty": "UnoCSharpMarkupVersion" }
+          { "group": "CSharpMarkup", "version": "7.0.1", "packages": [ "Uno.WinUI.Markup" ], "versionProperty": "UnoCSharpMarkupVersion" },
+          { "group": "Extensions", "version": "8.1.0-dev.154", "packages": [ "Uno.Extensions.Aspire" ], "versionProperty": "UnoExtensionsVersion" }
         ]
         """;
 
@@ -97,6 +98,14 @@ public class SdkFilesTests
 
         StringAssert.Contains(targets, "<UnoWasmBootstrapVersionNet10>10.1.1</UnoWasmBootstrapVersionNet10>");
         StringAssert.Contains(targets, "<UnoWasmBootstrapVersionNet11>11.1.0-dev.5</UnoWasmBootstrapVersionNet11>");
+    }
+
+    [TestMethod]
+    public void Targets_TakeTheExtensionsVersion()
+    {
+        var targets = File.ReadAllText(Path.Join(Src, "Uno.Sdk.Updater.targets"));
+
+        StringAssert.Contains(targets, "<UnoExtensionsVersion>8.1.0-dev.154</UnoExtensionsVersion>");
     }
 
     [TestMethod]
@@ -204,13 +213,14 @@ public class SdkFilesTests
         var drift = FindDrift().Single();
 
         Assert.IsTrue(drift.IsMissing);
-        Assert.AreEqual("src/Uno.Sdk.Updater.targets is missing (WasmBootstrap versions).", drift.Describe(_root, gitHubActions: false).Single());
+        Assert.AreEqual("src/Uno.Sdk.Updater.targets is missing (WasmBootstrap and Extensions versions).", drift.Describe(_root, gitHubActions: false).Single());
     }
 
     [TestMethod]
     [DataRow("\"net11.0\": \"11.1.0-dev.5\"", "\"net12.0\": \"12.0.0\"", "net11.0", DisplayName = "No net11.0 override")]
     [DataRow("\"group\": \"WasmBootstrap\"", "\"group\": \"Bootstrap\"", "no WasmBootstrap group", DisplayName = "No WasmBootstrap group")]
     [DataRow("\"group\": \"Core\"", "\"group\": \"Uno\"", "no Core group", DisplayName = "No Core group")]
+    [DataRow("\"group\": \"Extensions\"", "\"group\": \"Extension\"", "no Extensions group", DisplayName = "No Extensions group")]
     public void ManifestTheFilesCantBeBuiltFrom_FailsClearly_AndWritesNothing(string from, string to, string message)
     {
         var manifestPath = Path.Join(UnoSdk, "packages.json");

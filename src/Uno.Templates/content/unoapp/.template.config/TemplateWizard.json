@@ -96,6 +96,7 @@
 					"rider": "true",
 					"sample": "false",
 					"server": "false",
+					"aspire": "false",
 					"skipRestore": "true",
 					"tests": "none",
 					"tfm": "net10.0",
@@ -138,6 +139,7 @@
 					"rider": "true",
 					"sample": "false",
 					"server": "false",
+					"aspire": "false",
 					"skipRestore": "true",
 					"tests": "none",
 					"tfm": "net10.0",
@@ -224,7 +226,7 @@
 				"SectionType": "MultiSelect",
 				// WASM multithreading stays off for now in the wizard.
 				//"SymbolIds": [ "toolkit", "mauiEmbedding", "server", "wasmMultiThreading", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaElement" ]
-				"SymbolIds": [ "sample", "toolkit", "hotTesting", "shell", "mauiEmbedding", "server", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaPlayerElement" ]
+				"SymbolIds": [ "sample", "toolkit", "hotTesting", "shell", "mauiEmbedding", "server", "aspire", "wasmPwaManifest", "vscode", "enableDeveloperMode", "mediaPlayerElement" ]
 			},
 			{
 				"SectionType": "MultiSelect",
@@ -689,6 +691,19 @@
 
 			"Icon": "/Assets/Features.Server.svg"
 		},
+		"aspire": {
+			"Icon": "/Assets/Features.Aspire.svg",
+			"Requires": {
+				"dependencyInjection": {
+					"RequiredValues": [ "true" ],
+					"MoreInformation": "Dependency Injection is required"
+				},
+				"platforms": {
+					"RequiredValues": [ "desktop", "wasm" ],
+					"MoreInformation": "Desktop or WebAssembly platform is required"
+				}
+			}
+		},
 		"tests": {
 			"NoValue": "none"
 		},
@@ -804,6 +819,7 @@
 		"platforms",
 		"tests",
 		"server",
+		"aspire",
 		"dependencyInjection",
 		"configuration",
 		"http",

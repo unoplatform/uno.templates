@@ -5,6 +5,9 @@ using System.Text.Json.Serialization.Metadata;
 #if (useSerilog)
 using Serilog;
 #endif
+#if (useSerilog && useAspireServer)
+using Serilog.Extensions.Logging;
+#endif
 #if (useWasm)
 using Uno.Wasm.Bootstrap.Server;
 #endif
@@ -15,14 +18,32 @@ using MyExtensionsApp._1.DataContracts.Serialization;
 try
 {
 #if (useSerilog)
+#if (useAspireServer)
+    // Serilog replaces the logging providers: forwarding to them sends the logs to the Aspire dashboard too.
+    var providers = new LoggerProviderCollection();
+#endif
     Log.Logger = new LoggerConfiguration()
             .WriteTo.Console()
             .WriteTo.File(Path.Combine("App_Data", "Logs", "log.txt"))
+#if (useAspireServer)
+            .WriteTo.Providers(providers)
+#endif
             .CreateLogger();
 #endif
     var builder = WebApplication.CreateBuilder(args);
-#if (useSerilog)
+#if (useSerilog && useAspireServer)
+    SerilogHostBuilderExtensions.UseSerilog(builder.Host, providers: providers);
+    // Serilog writes to the console: keep only the providers AddServiceDefaults adds (OpenTelemetry).
+    builder.Logging.ClearProviders();
+#elif (useSerilog)
     SerilogHostBuilderExtensions.UseSerilog(builder.Host);
+#endif
+#if (useAspireServer)
+    // Telemetry and health checks for the Aspire dashboard
+    builder.AddServiceDefaults();
+#if (useWasm)
+    builder.Services.AddCors();
+#endif
 #endif
 
 #if (useHttp && useServer)
@@ -58,8 +79,25 @@ try
         app.UseSwagger();
         app.UseSwaggerUI();
     }
+#if (useAspireServer && useWasm)
 
+    // The AppHost sets the origin of its WebAssembly head; without it, no cross-origin call is allowed.
+    if (app.Configuration["Cors:Origin"] is { } origin)
+    {
+        app.UseCors(policy => policy.WithOrigins(origin).AllowAnyHeader().AllowAnyMethod());
+    }
+#endif
+
+#if (useAspireServer && useIOS)
+    // The AppHost turns this off for its iOS simulator head, which calls the API over http:
+    // the simulator does not trust the development certificate.
+    if (app.Configuration.GetValue("HttpsRedirection:Enabled", true))
+    {
+        app.UseHttpsRedirection();
+    }
+#else
     app.UseHttpsRedirection();
+#endif
 #if useWasmMultiThreading
 
     // WebAssembly multithreading requires the app to be cross-origin isolated.
@@ -79,6 +117,9 @@ try
 
 #if useServer
     app.MapWeatherApi();
+#endif
+#if (useAspireServer)
+    app.MapDefaultEndpoints();
 #endif
     app.UseStaticFiles();
 
