@@ -27,6 +27,7 @@
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="$AspireVersion$" />
     <!-- Keep in step with the Uno.Extensions version of the Uno.Sdk in global.json. -->
     <PackageVersion Include="Uno.Extensions.Aspire.Hosting" Version="$UnoExtensionsVersion$" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!--#endif-->
     <!--#if (useAspireServer)-->
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="$AspireServiceDefaultsExtensionsVersion$" />

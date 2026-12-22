@@ -10,6 +10,8 @@
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Uno.Extensions.Aspire.Hosting" />
+    <!-- Aspire.Hosting depends on a YamlDotNet with a known vulnerability (GHSA-r5w3-c3gf-w53h). Remove once it depends on 18.1.2 or later. -->
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
 </Project>
