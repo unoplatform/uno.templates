@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.2.0-dev.393",
+    "version": "7.1.35",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -15,7 +15,6 @@
       "Uno.WinUI.Runtime.Linux.FrameBuffer",
       "Uno.WinUI.Runtime.MacOS",
       "Uno.WinUI.Runtime.Win32",
-      "Uno.WinUI.Runtime.Wayland",
       "Uno.WinUI.Runtime.X11",
       "Uno.WinUI.Runtime.Android",
       "Uno.WinUI.Runtime.AppleUIKit",
@@ -31,7 +30,7 @@
   },
   {
     "group": "WasmBootstrap",
-    "version": "10.1.1",
+    "version": "10.0.98",
     "packages": [
       "Uno.Wasm.Bootstrap",
       "Uno.Wasm.Bootstrap.DevServer",
@@ -39,7 +38,7 @@
     ],
     "versionOverride": {
       "net10.0": "10.1.1",
-      "net11.0": "11.1.0-dev.9"
+      "net11.0": "11.0.11"
     },
     "versionProperty": "UnoWasmBootstrapVersion"
   },
@@ -70,7 +69,7 @@
   },
   {
     "group": "Resizetizer",
-    "version": "2.1.0-dev.5",
+    "version": "2.0.1",
     "packages": [
       "Uno.Resizetizer"
     ],
@@ -78,7 +77,7 @@
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.8",
+    "version": "6.5.1",
     "packages": [
       "Uno.Sdk.Extras"
     ],
@@ -86,7 +85,7 @@
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.31",
+    "version": "2.1.1",
     "packages": [
       "Uno.Settings.DevServer"
     ],
@@ -134,7 +133,7 @@
   },
   {
     "group": "WinAppSdkBuildTools",
-    "version": "10.0.28000.3231",
+    "version": "10.0.28000.2957",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools"
     ],
@@ -150,19 +149,19 @@
   },
   {
     "group": "MicrosoftLoggingConsole",
-    "version": "10.0.16",
+    "version": "10.0.15",
     "packages": [
       "Microsoft.Extensions.Logging.Console"
     ],
     "versionOverride": {
-      "net10.0": "10.0.16",
-      "net11.0": "11.0.1"
+      "net10.0": "10.0.15",
+      "net11.0": "11.0.0"
     },
     "versionProperty": "MicrosoftLoggingVersion"
   },
   {
     "group": "MsalClient",
-    "version": "4.94.0",
+    "version": "4.92.0",
     "packages": [
       "Microsoft.Identity.Client",
       "Microsoft.Identity.Client.Extensions.Msal"
@@ -188,7 +187,7 @@
   },
   {
     "group": "UnoFonts",
-    "version": "2.11.0-dev.5",
+    "version": "2.10.1",
     "packages": [
       "Uno.Fonts.OpenSans",
       "Uno.Fonts.Fluent",
@@ -323,20 +322,20 @@
   },
   {
     "group": "Maui",
-    "version": "10.0.130",
+    "version": "10.0.120",
     "packages": [
       "Microsoft.Maui.Controls",
       "Microsoft.Maui.Graphics"
     ],
     "versionOverride": {
-      "net10.0": "10.0.130",
-      "net11.0": "11.0.20"
+      "net10.0": "10.0.120",
+      "net11.0": "11.0.0"
     },
     "versionProperty": "MauiVersion"
   },
   {
     "group": "CSharpMarkup",
-    "version": "7.1.0-dev.5",
+    "version": "7.1.1",
     "packages": [
       "Uno.WinUI.Markup",
       "Uno.Extensions.Markup.Generators"
@@ -345,7 +344,7 @@
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.225",
+    "version": "8.1.1",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -378,7 +377,7 @@
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.35",
+    "version": "11.1.1",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -392,7 +391,7 @@
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.67",
+    "version": "9.1.1",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
@@ -413,7 +412,7 @@
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4402.50",
+    "version": "1.0.4314.35",
     "packages": [
       "Microsoft.Web.WebView2"
     ],
@@ -421,7 +420,7 @@
   },
   {
     "group": "AppMcp",
-    "version": "2.1.0-dev.7",
+    "version": "2.1.1",
     "packages": [
       "Uno.UI.App.Mcp"
     ],
@@ -429,7 +428,7 @@
   },
   {
     "group": "MauiCompatibility",
-    "version": "10.0.130",
+    "version": "10.0.120",
     "packages": [
       "Microsoft.Maui.Controls.Compatibility"
     ],
@@ -451,7 +450,7 @@
   },
   {
     "group": "UnoMaui",
-    "version": "0.1.0-dev.10",
+    "version": "0.1.1",
     "packages": [
       "Uno.Maui.Embedding",
       "Uno.Maui.Handlers"
@@ -460,7 +459,7 @@
   },
   {
     "group": "UnoRetarget",
-    "version": "0.1.0-dev.10",
+    "version": "0.1.1",
     "packages": [
       "Uno.WinUI.Retarget"
     ],
@@ -468,7 +467,7 @@
   },
   {
     "group": "Reactor",
-    "version": "0.2.0-dev.8",
+    "version": "0.2.1",
     "packages": [
       "Uno.Microsoft.UI.Reactor"
     ],
@@ -476,7 +475,7 @@
   },
   {
     "group": "hottesting",
-    "version": "0.2.0-dev.3",
+    "version": "0.1.4",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
