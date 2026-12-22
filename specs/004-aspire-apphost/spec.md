@@ -24,7 +24,7 @@ The option does not need the Server: without one, the AppHost starts the app alo
 
 | Project or file | When | Notes |
 |---|---|---|
-| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. The `http` profile also sets `ASPIRE_ALLOW_UNSECURED_TRANSPORT`: the AppHost does not start on an `http` address without it. Adds the app with `AddUnoProject` and one head per platform: desktop, which starts with the AppHost, and WebAssembly, the Android emulator and the iOS simulator, each started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. With the iOS head, the Server does not redirect to `https` in Development: the simulator calls it over `http`, since it does not trust the development certificate. |
+| `MyExtensionsApp.1.AppHost` | `useAspire` | `AppHost.cs`, `https` and `http` launch profiles on ports generated per project, as Aspire's own template does. The `http` profile also sets `ASPIRE_ALLOW_UNSECURED_TRANSPORT`: the AppHost does not start on an `http` address without it. Adds the app with `AddUnoProject` and one head per platform: desktop, which starts with the AppHost, and WebAssembly, the Android emulator and the iOS simulator, each started from the dashboard. With the Server, adds it as `api`, gives each head a reference to it, and passes the WebAssembly head's origin to it. When it adds the iOS head, it turns the Server's `https` redirect off (`HttpsRedirection__Enabled`): the simulator calls the Server over `http`, since it does not trust the development certificate. Run alone, or under an AppHost with no iOS head, the Server still redirects. |
 | `aspire.config.json` | `useAspire` | Points `aspire run` at the AppHost. |
 | `MyExtensionsApp.1.ServiceDefaults` | `useAspireServer` | Aspire's standard service defaults: OpenTelemetry, health checks, service discovery, resilience. |
 | IDE run configurations | `useAspire` | An AppHost launch target in Rider (`rider`) and VS Code (`vscode`), using the `https` profile. |
@@ -60,4 +60,7 @@ The template needs, both in the `Uno.Sdk` version this repository is on:
 
 - `build/Test-WizardOptions.ps1` and `build/Test-WizardIcons.ps1` pass.
 - Generated with `-preset recommended -server -aspire -platforms desktop wasm`, built with no warnings, and run from the AppHost: the desktop and WebAssembly heads called the Server by name, and the trace showed both the app and the Server.
+- With the default platforms, the Android head started from the dashboard built and launched the app on an emulator. On macOS, the iOS simulator head called the Server over `http`.
+- The Server run alone redirects `http` to `https`; with `HttpsRedirection__Enabled=false` it answers on `http`.
+- Not covered: starting the iOS head from the Aspire CLI, which needs `WithDevice` when several simulators exist.
 - CI builds `-aspire` with and without the Server.
