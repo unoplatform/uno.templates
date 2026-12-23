@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
+	<!--#if (mauiEmbedding)-->
+	<!-- The .NET MAUI controls need a Material Components theme. -->
 	<style name="AppTheme" parent="Theme.MaterialComponents.Light">
+	<!--#else-->
+	<!-- Uno Platform draws its own UI. For native Material views, use a Theme.MaterialComponents or Theme.Material3 parent. -->
+	<style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+	<!--#endif-->
 		<!-- This removes the ActionBar -->
 		<item name="windowActionBar">false</item>
 		<item name="android:windowActionBar">false</item>
