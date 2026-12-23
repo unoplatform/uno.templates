@@ -392,14 +392,15 @@
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.67",
+    "version": "9.1.0-dev.135",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
       "Uno.Themes.WinUI.Markup",
       "Uno.Cupertino.WinUI",
       "Uno.Simple.WinUI",
-      "Uno.Simple.WinUI.Markup"
+      "Uno.Simple.WinUI.Markup",
+      "Uno.Fluent.WinUI"
     ],
     "versionProperty": "UnoThemesVersion"
   },

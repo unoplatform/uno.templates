@@ -988,6 +988,11 @@
       "datatype": "bool",
       "value": "(appThemeEvaluator == 'material')"
     },
+    "useFluent": {
+      "type": "computed",
+      "datatype": "bool",
+      "value": "(appThemeEvaluator == 'fluent')"
+    },
     "useCupertino": {
       "type": "computed",
       "datatype": "bool",
@@ -1016,7 +1021,7 @@
           },
           {
             "condition": "(appThemeEvaluator == 'fluent')",
-            "value": "ApplicationPageBackgroundThemeBrush"
+            "value": "BackgroundBrush"
           },
           {
             "condition": "(appTheme == 'cupertino')",
@@ -2637,7 +2642,7 @@
         "cases": [
           {
             "condition": "(appThemeEvaluator == 'fluent')",
-            "value": ""
+            "value": "\r\n       xmlns:uf=\"using:Uno.Fluent\""
           },
           {
             "condition": "(appThemeEvaluator == 'material')",
