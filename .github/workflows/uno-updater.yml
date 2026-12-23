@@ -26,6 +26,7 @@ jobs:
           - main
           - release/stable/6.7
           - release/stable/7.0
+          - release/stable/7.1
 
     steps:
     - name: Checkout
