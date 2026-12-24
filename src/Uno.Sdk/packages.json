@@ -412,7 +412,7 @@
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4402.50",
+    "version": "1.0.4443.33",
     "packages": [
       "Microsoft.Web.WebView2"
     ],
@@ -475,7 +475,7 @@
   },
   {
     "group": "hottesting",
-    "version": "0.1.4",
+    "version": "0.1.10",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"

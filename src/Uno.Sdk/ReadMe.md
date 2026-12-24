@@ -48,13 +48,13 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | UnoToolkitVersion | 11.1.1 |
 | UnoThemesVersion | 9.1.1 |
 | VlcNativeWindowsAssetsVersion | 3.0.24 |
-| MicrosoftWebView2Version | 1.0.4402.50 |
+| MicrosoftWebView2Version | 1.0.4443.33 |
 | UnoAppMcpVersion | 2.1.1 |
 | HarfBuzzSharpVersion | 15.0.0.1 |
 | UnoMauiVersion | 0.1.1 |
 | UnoRetargetVersion | 0.1.1 |
 | UnoReactorVersion | 0.2.1 |
-| UnoHotTestingVersion | 0.1.4 |
+| UnoHotTestingVersion | 0.1.10 |
 
 <!-- VersionProperties:End -->
 
@@ -476,7 +476,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4402.50",
+    "version": "1.0.4443.33",
     "packages": [
       "Microsoft.Web.WebView2"
     ],
@@ -539,7 +539,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hottesting",
-    "version": "0.1.4",
+    "version": "0.1.10",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
