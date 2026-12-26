@@ -1,7 +1,7 @@
 ﻿[
   {
     "group": "Core",
-    "version": "7.2.0-dev.393",
+    "version": "7.2.0-dev.437",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -78,7 +78,7 @@
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.8",
+    "version": "6.6.0-dev.3",
     "packages": [
       "Uno.Sdk.Extras"
     ],
@@ -86,7 +86,7 @@
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.31",
+    "version": "2.2.0-dev.3",
     "packages": [
       "Uno.Settings.DevServer"
     ],
@@ -94,7 +94,7 @@
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.230",
+    "version": "2.3.0-dev.11",
     "packages": [
       "Uno.UI.HotDesign"
     ],
@@ -142,7 +142,7 @@
   },
   {
     "group": "WinAppSdkBuildToolsWinApp",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools.WinApp"
     ],
@@ -336,7 +336,7 @@
   },
   {
     "group": "CSharpMarkup",
-    "version": "7.1.0-dev.5",
+    "version": "7.2.0-dev.3",
     "packages": [
       "Uno.WinUI.Markup",
       "Uno.Extensions.Markup.Generators"
@@ -345,7 +345,7 @@
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.225",
+    "version": "8.2.0-dev.4",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -378,7 +378,7 @@
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.35",
+    "version": "11.2.0-dev.4",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -392,7 +392,7 @@
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.67",
+    "version": "9.2.0-dev.4",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
@@ -413,7 +413,7 @@
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4402.50",
+    "version": "1.0.4443.33",
     "packages": [
       "Microsoft.Web.WebView2"
     ],
@@ -421,7 +421,7 @@
   },
   {
     "group": "AppMcp",
-    "version": "2.1.0-dev.7",
+    "version": "2.2.0-dev.12",
     "packages": [
       "Uno.UI.App.Mcp"
     ],
@@ -468,7 +468,7 @@
   },
   {
     "group": "Reactor",
-    "version": "0.2.0-dev.8",
+    "version": "0.3.0-dev.3",
     "packages": [
       "Uno.Microsoft.UI.Reactor"
     ],
@@ -476,7 +476,7 @@
   },
   {
     "group": "hottesting",
-    "version": "0.2.0-dev.3",
+    "version": "0.2.0-dev.26",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"

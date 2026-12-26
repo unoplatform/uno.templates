@@ -9,20 +9,20 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 
 | MSBuild Property | Default Version |
 |----------------|:---------------:|
-| UnoVersion* | 7.2.0-dev.393 |
+| UnoVersion* | 7.2.0-dev.437 |
 | UnoWasmBootstrapVersion** | 10.1.1 |
 | UnoLoggingVersion | 1.7.0 |
 | UnoCoreLoggingSingletonVersion | 5.0.0 |
 | UnoDspTasksVersion | 1.4.0 |
 | UnoResizetizerVersion | 2.1.0-dev.5 |
-| UnoSdkExtrasVersion | 6.5.0-dev.8 |
-| UnoSettingsVersion | 2.1.0-dev.31 |
-| UnoHotDesignVersion | 2.2.0-dev.230 |
+| UnoSdkExtrasVersion | 6.6.0-dev.3 |
+| UnoSettingsVersion | 2.2.0-dev.3 |
+| UnoHotDesignVersion | 2.3.0-dev.11 |
 | SkiaSharpVersion | 4.158.1 |
 | SvgSkiaVersion | 5.2.3 |
 | WinAppSdkVersion | 2.5.1 |
 | WinAppSdkBuildToolsVersion | 10.0.28000.3231 |
-| WinAppSdkBuildToolsWinAppVersion | 0.8.0 |
+| WinAppSdkBuildToolsWinAppVersion | 0.9.0 |
 | MicrosoftLoggingVersion** | 10.0.16 |
 | MicrosoftIdentityClientVersion | 4.94.0 |
 | CommunityToolkitMvvmVersion | 8.4.2 |
@@ -43,18 +43,18 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 | AndroidXFragmentVersion | 1.9.0 |
 | AndroidXLifecycleVersion | 2.11.0.1 |
 | MauiVersion** | 10.0.130 |
-| UnoCSharpMarkupVersion | 7.1.0-dev.5 |
-| UnoExtensionsVersion | 8.1.0-dev.225 |
-| UnoToolkitVersion | 11.1.0-dev.35 |
-| UnoThemesVersion | 9.1.0-dev.67 |
+| UnoCSharpMarkupVersion | 7.2.0-dev.3 |
+| UnoExtensionsVersion | 8.2.0-dev.4 |
+| UnoToolkitVersion | 11.2.0-dev.4 |
+| UnoThemesVersion | 9.2.0-dev.4 |
 | VlcNativeWindowsAssetsVersion | 3.0.24 |
-| MicrosoftWebView2Version | 1.0.4402.50 |
-| UnoAppMcpVersion | 2.1.0-dev.7 |
+| MicrosoftWebView2Version | 1.0.4443.33 |
+| UnoAppMcpVersion | 2.2.0-dev.12 |
 | HarfBuzzSharpVersion | 15.0.0.1 |
 | UnoMauiVersion | 0.1.0-dev.10 |
 | UnoRetargetVersion | 0.1.0-dev.10 |
-| UnoReactorVersion | 0.2.0-dev.8 |
-| UnoHotTestingVersion | 0.2.0-dev.3 |
+| UnoReactorVersion | 0.3.0-dev.3 |
+| UnoHotTestingVersion | 0.2.0-dev.26 |
 
 <!-- VersionProperties:End -->
 
@@ -65,7 +65,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
 [
   {
     "group": "Core",
-    "version": "7.2.0-dev.393",
+    "version": "7.2.0-dev.437",
     "packages": [
       "Uno.WinUI",
       "Uno.WinUI.Composition.Skia",
@@ -142,7 +142,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "sdkextras",
-    "version": "6.5.0-dev.8",
+    "version": "6.6.0-dev.3",
     "packages": [
       "Uno.Sdk.Extras"
     ],
@@ -150,7 +150,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "settings",
-    "version": "2.1.0-dev.31",
+    "version": "2.2.0-dev.3",
     "packages": [
       "Uno.Settings.DevServer"
     ],
@@ -158,7 +158,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hotdesign",
-    "version": "2.2.0-dev.230",
+    "version": "2.3.0-dev.11",
     "packages": [
       "Uno.UI.HotDesign"
     ],
@@ -206,7 +206,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "WinAppSdkBuildToolsWinApp",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "packages": [
       "Microsoft.Windows.SDK.BuildTools.WinApp"
     ],
@@ -400,7 +400,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "CSharpMarkup",
-    "version": "7.1.0-dev.5",
+    "version": "7.2.0-dev.3",
     "packages": [
       "Uno.WinUI.Markup",
       "Uno.Extensions.Markup.Generators"
@@ -409,7 +409,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Extensions",
-    "version": "8.1.0-dev.225",
+    "version": "8.2.0-dev.4",
     "packages": [
       "Uno.Extensions.Authentication.WinUI",
       "Uno.Extensions.Authentication.MSAL.WinUI",
@@ -442,7 +442,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Toolkit",
-    "version": "11.1.0-dev.35",
+    "version": "11.2.0-dev.4",
     "packages": [
       "Uno.Toolkit.WinUI",
       "Uno.Toolkit.WinUI.Cupertino",
@@ -456,7 +456,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Themes",
-    "version": "9.1.0-dev.67",
+    "version": "9.2.0-dev.4",
     "packages": [
       "Uno.Material.WinUI",
       "Uno.Material.WinUI.Markup",
@@ -477,7 +477,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "MicrosoftWebView2",
-    "version": "1.0.4402.50",
+    "version": "1.0.4443.33",
     "packages": [
       "Microsoft.Web.WebView2"
     ],
@@ -485,7 +485,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "AppMcp",
-    "version": "2.1.0-dev.7",
+    "version": "2.2.0-dev.12",
     "packages": [
       "Uno.UI.App.Mcp"
     ],
@@ -532,7 +532,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "Reactor",
-    "version": "0.2.0-dev.8",
+    "version": "0.3.0-dev.3",
     "packages": [
       "Uno.Microsoft.UI.Reactor"
     ],
@@ -540,7 +540,7 @@ The Uno.Sdk powers the Uno Platform Single Project, including the ability to imp
   },
   {
     "group": "hottesting",
-    "version": "0.2.0-dev.3",
+    "version": "0.2.0-dev.26",
     "packages": [
       "Uno.HotTesting",
       "Uno.HotTesting.Extensions"
