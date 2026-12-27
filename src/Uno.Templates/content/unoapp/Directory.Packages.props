@@ -39,7 +39,8 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="$AspireServiceDefaultsOpenTelemetryVersion$" />
     <!--#endif-->
     <!--#if (useServer)-->
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.8" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="2.7.2" />
     <!--#endif-->
     <!--#if (useUITests)-->
     <PackageVersion Include="Uno.UITest.Helpers" Version="$UnoUITestHelpersVersion$" />
